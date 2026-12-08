@@ -70,6 +70,24 @@ export function createBoard(container) {
       grid.querySelectorAll('.sq').forEach((s) => s.classList.toggle('danger', set.has(s.dataset.sq)));
     },
 
+    // Coin badges on pieces (piece values): { e4: 5, d1: 9 }.
+    setLabels(labels = {}) {
+      layer.querySelectorAll('.coin').forEach((c) => c.remove());
+      for (const [square, text] of Object.entries(labels)) {
+        const c = document.createElement('div');
+        c.className = 'coin';
+        c.innerHTML = `<span>${text}</span>`;
+        place(c, square);
+        layer.appendChild(c);
+      }
+    },
+
+    // Glowing squares (e.g. the four middle squares).
+    highlight(squares = []) {
+      const set = new Set(squares);
+      grid.querySelectorAll('.sq').forEach((s) => s.classList.toggle('hl', set.has(s.dataset.sq)));
+    },
+
     // A pulsing target ring around the robot that must be captured.
     markTarget(square = null) {
       layer.querySelectorAll('.target-ring').forEach((t) => t.remove());
@@ -125,6 +143,7 @@ export function createBoard(container) {
       api.showDanger([]);
       api.markCheck(null);
       api.markLast(null, null);
+      api.highlight([]);
       layer.innerHTML = '';
       pieces.clear(); stars.clear(); dots = [];
       starList.forEach(addStar);

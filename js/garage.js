@@ -1,6 +1,6 @@
 // The garage: the child's robot, its color, and the piece style switch.
 
-import { robotSVG } from './robot.js';
+import { robotSVG, dogSVG, DOG_PARTS } from './robot.js';
 import { mountBib, say, mood } from './bib.js';
 import { getState, update } from './storage.js';
 import { play } from './sfx.js';
@@ -19,6 +19,16 @@ export function renderGarage(root, _params, go) {
   });
   const bibArea = h('<div class="bib-area"></div>');
   const robotBox = h(`<div class="garage-robot">${robotSVG(g)}</div>`);
+  // Chip the robot dog, next to the child's robot. Tap him to hear him bark.
+  const dogBox = h(`<button class="garage-dog" aria-label="Chip">${dogSVG(g)}</button>`);
+  dogBox.addEventListener('click', () => {
+    const hasDog = DOG_PARTS.some((p) => getState().garage.parts.includes(p));
+    play(hasDog ? 'bark' : 'tap');
+    dogBox.classList.remove('bounce'); void dogBox.offsetWidth; dogBox.classList.add('bounce');
+    say(hasDog ? 'dog_tap' : 'dog_empty');
+  });
+  const pets = h('<div class="garage-pets"></div>');
+  pets.append(robotBox, dogBox);
   const swatches = h('<div class="swatches"></div>');
   for (const c of COLORS) {
     const b = h(`<button class="swatch ${c === g.color ? 'on' : ''}" style="background:${c}" aria-label="${c}"></button>`);
@@ -48,7 +58,7 @@ export function renderGarage(root, _params, go) {
     styles.appendChild(b);
   }
 
-  screen.append(bar, bibArea, robotBox, swatches, styles);
+  screen.append(bar, bibArea, pets, swatches, styles);
   root.appendChild(screen);
   mountBib(bibArea, { size: 'small' });
   say(g.parts.length ? 'garage' : 'garageEmpty');

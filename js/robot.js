@@ -46,6 +46,51 @@ PART_SVG.bowtie = `<g class="part" data-part="bowtie">
 
 const ORDER = ['jetpack', 'wheels', 'arms', 'antenna', 'crown', 'eyes', 'bowtie', 'rocket', 'medal'];
 
+// ---------- Chip, Bib's robot dog (built from parts won on the dog planets) ----------
+export const DOG_PARTS = ['dog_body', 'dog_head', 'dog_legs', 'dog_tail', 'dog_ears'];
+
+const DOG_SVG = {
+  dog_legs: `<g class="part" data-part="dog_legs">
+      <rect x="62" y="98" width="15" height="34" rx="6" class="pf2"/><rect x="84" y="98" width="15" height="34" rx="6" class="pf2"/>
+      <rect x="122" y="98" width="15" height="34" rx="6" class="pf2"/><rect x="144" y="98" width="15" height="34" rx="6" class="pf2"/>
+      <ellipse cx="70" cy="134" rx="11" ry="6" class="pf3"/><ellipse cx="92" cy="134" rx="11" ry="6" class="pf3"/>
+      <ellipse cx="130" cy="134" rx="11" ry="6" class="pf3"/><ellipse cx="152" cy="134" rx="11" ry="6" class="pf3"/>
+    </g>`,
+  dog_tail: `<g class="part dog-tail" data-part="dog_tail">
+      <path d="M56 72 Q34 62 32 38" class="wire" fill="none" stroke-width="7"/>
+      <circle cx="32" cy="34" r="8" class="pf3"/>
+    </g>`,
+  dog_body: `<g class="part" data-part="dog_body">
+      <rect x="50" y="56" width="114" height="50" rx="22" class="body"/>
+      <rect x="74" y="70" width="40" height="14" rx="5" fill="#10183a"/>
+      <circle cx="84" cy="77" r="3.5" fill="#7ee081"/><circle cx="94" cy="77" r="3.5" fill="#ffd23f"/><circle cx="104" cy="77" r="3.5" fill="#ff5a7a"/>
+    </g>`,
+  dog_head: `<g class="part" data-part="dog_head">
+      <rect x="138" y="44" width="16" height="16" class="pf2"/>
+      <rect x="128" y="14" width="62" height="50" rx="16" class="body"/>
+      <rect x="136" y="23" width="44" height="26" rx="9" fill="#10183a"/>
+      <circle cx="149" cy="36" r="5" fill="#5ff3ff"/><circle cx="167" cy="36" r="5" fill="#5ff3ff"/>
+      <ellipse cx="188" cy="50" rx="7" ry="5" fill="#1d1b4a"/>
+      <path d="M150 56 Q158 61 166 56" stroke="#1d1b4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>`,
+  dog_ears: `<g class="part" data-part="dog_ears">
+      <path d="M134 18 L126 0 L148 12 Z" class="pf2"/><path d="M170 12 L190 0 L184 22 Z" class="pf2"/>
+      <rect x="120" y="60" width="38" height="9" rx="4" class="bow"/>
+      <circle cx="139" cy="75" r="6" class="gold"/>
+    </g>`,
+};
+
+export function dogSVG(garage, { highlight = null } = {}) {
+  const have = new Set(garage.parts);
+  const order = ['dog_legs', 'dog_tail', 'dog_body', 'dog_head', 'dog_ears']; // back to front
+  const parts = order.map((p) => {
+    const cls = `${have.has(p) ? 'got' : 'missing'} ${p === highlight ? 'highlight' : ''}`;
+    return DOG_SVG[p].replace('class="part', `class="part ${cls}`);
+  }).join('');
+  const done = DOG_PARTS.every((p) => have.has(p));
+  return `<svg class="kid-robot dog-svg ${done ? 'complete' : ''}" viewBox="0 0 200 145" xmlns="http://www.w3.org/2000/svg" style="--rc:#b9c7d9">${parts}</svg>`;
+}
+
 export function robotSVG(garage, { highlight = null } = {}) {
   const have = new Set(garage.parts);
   const parts = ORDER.map((p) => {

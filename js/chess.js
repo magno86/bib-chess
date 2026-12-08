@@ -122,6 +122,7 @@ export function applyMove(board, from, move) {
   const b = { ...board };
   const code = b[from];
   delete b[from];
+  if (move.epCapture) delete b[move.epCapture];
   b[move.to] = code;
   if (move.castle) {
     b[move.castle.rookTo] = b[move.castle.rookFrom];

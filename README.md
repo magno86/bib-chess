@@ -48,4 +48,5 @@ Parent area: **press and hold the ⚙️ button for 1.5 seconds** on the home sc
 1. ✅ Phase 1: Bib, planet map, Pawn and Rook lessons, garage, parent area, backup
 2. ✅ Bishop, Queen, Knight and King planets · 🎯 Robot hunt planet (10 levels: pick the right robot to capture the target)
 3. ✅ Surprise planet (promotion, castling) and Checkmate planet (check, checkmate in one)
-4. ✅ Full games against Bib (🎮 on the home screen): 3 strengths, hint, undo, auto-saved game in progress
+4. ✅ Chip the robot dog planets: 🛡️ protect your robot, 🪙 robot coins (piece values), 🏁 golden opening rules, 🍴 forks, 👻 en passant
+5. ✅ Full games against Bib (🎮 on the home screen): 3 strengths, hint, undo, auto-saved game in progress

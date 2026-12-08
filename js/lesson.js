@@ -4,15 +4,44 @@ import { LESSONS, PLANETS, isUnlocked } from './lessons.js';
 import { createBoard } from './board.js';
 import {
   legalMoves, movesFor as rawMoves, canFinish, dangerSquares, knightPath,
-  applyMove, isPromotion, inCheck, isCheckmate, kingSquare,
+  applyMove, isPromotion, inCheck, isCheckmate, kingSquare, attacksFrom, attackedBy, xy,
 } from './chess.js';
 import { mountBib, say, mood, silence } from './bib.js';
 import { play } from './sfx.js';
 import { getState, update } from './storage.js';
 import { h, iconButton, topBar, wait, confetti, starsHTML } from './ui.js';
-import { robotSVG } from './robot.js';
+import { robotSVG, dogSVG, DOG_PARTS } from './robot.js';
 
 const whitesOf = (pos) => Object.keys(pos).filter((s) => pos[s][0] === 'w');
+
+// Robot coins: what each piece is worth.
+export const VALUE = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 100 };
+const coinsFor = (pos) => {
+  const out = {};
+  for (const s of Object.keys(pos)) out[s] = pos[s][1] === 'K' ? '∞' : VALUE[pos[s][1]];
+  return out;
+};
+
+// A robot is safe if no bad robot attacks it, or if it is protected and every attacker is worth at least as much.
+function isSafe(pos, square) {
+  const code = pos[square];
+  if (!code) return false;
+  const by = (color) => Object.keys(pos).filter((s) => s !== square && pos[s][0] === color && attacksFrom(pos, s).includes(square));
+  const attackers = by(code[0] === 'w' ? 'b' : 'w');
+  if (!attackers.length) return true;
+  const defenders = by(code[0]);
+  const cheapest = Math.min(...attackers.map((s) => VALUE[pos[s][1]]));
+  return defenders.length > 0 && cheapest >= VALUE[code[1]];
+}
+
+// Coins won by a capture, minus the capturing robot if it can be taken back.
+function tradeValue(pos, from, move) {
+  if (!move.capture) return -Infinity;
+  const after = applyMove(pos, from, move);
+  const victim = pos[move.epCapture || move.to];
+  const lost = attackedBy(after, 'b').has(move.to) ? VALUE[pos[from][1]] : 0;
+  return VALUE[victim[1]] - lost;
+}
 
 export function renderLesson(root, { planetId }, go) {
   const steps = LESSONS[planetId];
@@ -88,7 +117,9 @@ export function renderLesson(root, { planetId }, go) {
       await board.trail(knightPath(from, move.to));
       await wait(300);
     }
+    board.setLabels({});
     const r = await board.move(from, move.to);
+    if (move.epCapture) { board.remove(move.epCapture); r.captured = true; }
     play(r.captured ? 'capture' : 'move');
     if (move.castle) {
       await wait(150);
@@ -121,6 +152,11 @@ export function renderLesson(root, { planetId }, go) {
     board.el.classList.toggle('glow-dark', step.glow === 'dark');
     board.el.classList.toggle('glow-light', step.glow === 'light');
     board.markTarget(step.target || null);
+    if (step.coins) board.setLabels(coinsFor(step.position));
+    if (step.highlight) board.highlight(step.highlight);
+    if (step.last) board.markLast(step.last[0], step.last[1]);
+    if (step.protect) board.markCheck(step.protect);
+    if (step.danger && step.type !== 'demo') board.showDanger([...dangerSquares(step.position, 'w')]);
 
     if (step.type === 'say') {
       if (step.focus) board.pulse(step.focus);
@@ -142,10 +178,11 @@ export function renderLesson(root, { planetId }, go) {
         await wait(1800);
         if (id !== runId) return;
       }
-      for (const [from, to] of step.moves) {
+      for (const [from, to, epCapture] of step.moves) {
         if (id !== runId) return;
         board.select(from);
-        const moves = legalMoves(pos, from, opts);
+        // A third entry means en passant: the pawn on that square is captured.
+        const moves = epCapture ? [{ to, capture: true, epCapture }] : legalMoves(pos, from, opts);
         board.showMoves(moves);
         await wait(900);
         if (id !== runId) return;
@@ -168,7 +205,8 @@ export function renderLesson(root, { planetId }, go) {
     if (step.type === 'game') runGame(step, id, quiet);
   }
 
-  // Goals: 'collect' (default: stars + bad robots), 'check', 'mate', 'castle', 'target' (one-move puzzles).
+  // Goals: 'collect' (default: stars + bad robots), and one-move puzzles:
+  // 'check', 'mate', 'castle', 'target', 'safe' (protect a robot), 'best' (best trade), 'accept' (listed moves), 'fork'.
   function runGame(step, id, quiet) {
     const goal = step.goal || 'collect';
     const opts = { castling: !!step.castling };
@@ -182,6 +220,17 @@ export function renderLesson(root, { planetId }, go) {
     let busy = false;
     // In "hunt" puzzles the target may be a king, which can be caught like any robot.
     const logic = () => (step.target && pos[step.target]?.[1] === 'K' ? { ...pos, [step.target]: 'bP' } : pos);
+    // Moves for one of my robots, plus en passant when the step allows it: ep = { to: 'd6', capture: 'd5' }.
+    const movesFrom = (s) => {
+      const ms = legalMoves(logic(), s, opts);
+      if (step.ep && pos[s] === 'wP' && pos[step.ep.capture]) {
+        const [ex, ey] = xy(step.ep.to);
+        const [sx, sy] = xy(s);
+        if (Math.abs(sx - ex) === 1 && ey === sy + 1) ms.push({ to: step.ep.to, capture: true, epCapture: step.ep.capture });
+      }
+      return ms;
+    };
+    let guarded = step.protect || null; // the robot to keep safe ('safe' goal)
 
     const showBattery = () => {
       if (!step.maxMoves) return;
@@ -191,10 +240,11 @@ export function renderLesson(root, { planetId }, go) {
     };
     const refresh = () => {
       board.select(selected);
-      if (selected) board.showMoves(legalMoves(logic(), selected, opts));
+      if (selected) board.showMoves(movesFrom(selected));
       else board.clearMoves();
       whitesOf(pos).forEach((s) => board.pulse(s, !selected));
       if (step.danger) board.showDanger([...dangerSquares(pos, 'w')]);
+      if (guarded) board.markCheck(guarded);
       showBattery();
     };
     refresh();
@@ -247,7 +297,7 @@ export function renderLesson(root, { planetId }, go) {
       }
 
       const piece = pos[selected];
-      const move = legalMoves(logic(), selected, opts).find((m) => m.to === target);
+      const move = movesFrom(selected).find((m) => m.to === target);
       if (!move) {
         mistakes++;
         play('oops');
@@ -263,11 +313,26 @@ export function renderLesson(root, { planetId }, go) {
 
       busy = true;
       const from = selected;
+      const before = pos;
+      // Best trade available before the move (for the 'best' goal).
+      const bestTrade = goal === 'best'
+        ? Math.max(...whitesOf(before).flatMap((s) => movesFrom(s).map((m) => tradeValue(before, s, m))))
+        : 0;
       const r = await animateMove(pos, from, move);
       if (id !== runId) return;
       pos = r.pos;
+      if (guarded === from) guarded = target;
       selected = single ? target : null;
       movesMade++;
+
+      if (goal === 'safe') { await (isSafe(pos, guarded) ? celebrate('protect_yes') : retry('protect_no')); return; }
+      if (goal === 'best') { await (tradeValue(before, from, move) === bestTrade ? celebrate('value_yes') : retry('value_no')); return; }
+      if (goal === 'accept') { await (step.accept.includes(from + target) ? celebrate('open_yes') : retry('open_no')); return; }
+      if (goal === 'fork') {
+        const hit = attacksFrom(pos, target).filter((s) => pos[s]?.[0] === 'b').length;
+        await (hit >= 2 ? celebrate('fork_yes') : retry('fork_no'));
+        return;
+      }
 
       // One-move puzzles: right or try again.
       if (goal === 'check') { await (r.check ? celebrate('check_yes') : retry('check_no')); return; }
@@ -278,7 +343,7 @@ export function renderLesson(root, { planetId }, go) {
       }
       if (goal === 'castle') { await (move.castle ? celebrate('castle_yes') : retry('castle_no')); return; }
       if (goal === 'target') {
-        if (target === step.target) { board.markTarget(null); await celebrate('hunt_yes'); }
+        if (target === step.target || move.epCapture === step.target) { board.markTarget(null); await celebrate('hunt_yes'); }
         else await retry('hunt_no');
         return;
       }
@@ -322,10 +387,14 @@ export function renderLesson(root, { planetId }, go) {
     const nextPlanet = PLANETS[planetIndex + 1];
     const canNext = nextPlanet && nextPlanet.ready && isUnlocked(planetIndex + 1, getState().progress);
     const allDone = PLANETS.every((p) => !p.ready || getState().progress.lessons[p.id]?.done);
+    const g = getState().garage;
+    const isDog = DOG_PARTS.includes(planet.part);
+    const dogDone = isDog && DOG_PARTS.every((p) => g.parts.includes(p));
+    const picture = isDog ? dogSVG(g, { highlight: planet.part }) : robotSVG(g, { highlight: planet.part });
     const over = h(`
       <div class="reward">
         <div class="reward-stars">${starsHTML(earned)}</div>
-        <div class="reward-robot ${firstTime ? 'new-part' : ''}">${robotSVG(getState().garage, { highlight: planet.part })}</div>
+        <div class="reward-robot ${isDog ? 'dog' : ''} ${firstTime ? 'new-part' : ''}">${picture}</div>
         <div class="reward-bib"></div>
         <div class="reward-btns"></div>
       </div>`);
@@ -340,7 +409,10 @@ export function renderLesson(root, { planetId }, go) {
     play('bigwin');
     confetti(allDone ? 120 : 60);
     mood('dance', 3000);
-    say(firstTime && allDone ? 'allDone' : firstTime ? 'lessonDone' : 'lessonAgain');
+    if (isDog && firstTime) setTimeout(() => play('bark'), 900);
+    let line = 'lessonAgain';
+    if (firstTime) line = allDone ? 'allDone' : dogDone ? 'dog_complete' : isDog ? 'lessonDoneDog' : 'lessonDone';
+    say(line);
   }
 
   runStep(0);

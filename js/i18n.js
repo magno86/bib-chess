@@ -493,6 +493,243 @@ const T = {
     en: 'Amazing! You finished every planet and your robot is complete! Now you know how to play chess!',
   },
 
+  // ---------- Chip, the robot dog ----------
+  lessonDoneDog: {
+    it: 'Evviva! Ecco un pezzo di Chip, il cane robot migliore amico di Bib!',
+    fr: 'Hourra ! Voici une pièce de Chip, le chien robot meilleur ami de Bib !',
+    en: "Hooray! Here's a part of Chip, the robot dog and Bib's best friend!",
+  },
+  dog_complete: {
+    it: 'Chip è completo! Bau bau bip! Ora Chip gioca sempre con te!',
+    fr: 'Chip est complet ! Ouaf ouaf bip ! Maintenant Chip joue toujours avec toi !',
+    en: 'Chip is complete! Woof woof beep! Now Chip will always play with you!',
+  },
+  dog_tap: {
+    it: ['Bau bau bip!', 'Chip ti vuole bene!', 'Questo è Chip, il mio cane robot!'],
+    fr: ['Ouaf ouaf bip !', "Chip t'aime bien !", 'Voici Chip, mon chien robot !'],
+    en: ['Woof woof beep!', 'Chip loves you!', 'This is Chip, my robot dog!'],
+  },
+  dog_empty: {
+    it: 'Qui vivrà Chip, il mio cane robot. Trova i suoi pezzi sui nuovi pianeti!',
+    fr: 'Ici vivra Chip, mon chien robot. Trouve ses pièces sur les nouvelles planètes !',
+    en: 'Chip, my robot dog, will live here. Find his parts on the new planets!',
+  },
+
+  // ---------- Protect your robot ----------
+  planet_protect: { it: 'Il pianeta dello scudo', fr: 'La planète du bouclier', en: 'The shield planet' },
+  protect_intro: {
+    it: 'Pianeta dello scudo! Quando un robot cattivo minaccia un tuo robot, devi salvarlo!',
+    fr: 'Planète du bouclier ! Quand un méchant robot menace un de tes robots, tu dois le sauver !',
+    en: 'Shield planet! When a bad robot threatens one of your robots, you have to save it!',
+  },
+  protect_demo: {
+    it: 'Il robot che lampeggia di rosso è in pericolo. Spostalo dove il robot cattivo non arriva: le case a righe rosse sono pericolose!',
+    fr: "Le robot qui clignote en rouge est en danger. Déplace-le là où le méchant robot n'arrive pas : les cases rayées rouges sont dangereuses !",
+    en: "The robot flashing red is in danger. Move it where the bad robot can't reach: the red striped squares are dangerous!",
+  },
+  protect_away: {
+    it: 'Salva il robot in pericolo! Portalo su una casa sicura.',
+    fr: 'Sauve le robot en danger ! Emmène-le sur une case sûre.',
+    en: 'Save the robot in danger! Take it to a safe square.',
+  },
+  protect_eat: {
+    it: 'Il robot in pericolo può anche mangiare chi lo attacca! Salvalo!',
+    fr: "Le robot en danger peut aussi manger celui qui l'attaque ! Sauve-le !",
+    en: 'The robot in danger can also capture the attacker! Save it!',
+  },
+  protect_friend: {
+    it: 'Il pedone non può scappare. Chiama un amico: sposta un tuo robot così protegge il pedone!',
+    fr: "Le pion ne peut pas s'enfuir. Appelle un ami : déplace un de tes robots pour protéger le pion !",
+    en: "The pawn can't run away. Call a friend: move one of your robots so it protects the pawn!",
+  },
+  protect_choose: {
+    it: 'Attenzione, ci sono tanti robot cattivi! Trova una casa davvero sicura.',
+    fr: 'Attention, il y a beaucoup de méchants robots ! Trouve une case vraiment sûre.',
+    en: 'Careful, there are lots of bad robots! Find a really safe square.',
+  },
+  protect_yes: {
+    it: ['Salvo! Il tuo robot è al sicuro!', 'Scudo attivato! Bravissimo!'],
+    fr: ['Sauvé ! Ton robot est en sécurité !', 'Bouclier activé ! Bravo !'],
+    en: ['Saved! Your robot is safe!', 'Shield on! Well done!'],
+  },
+  protect_no: {
+    it: 'Oh no, così il robot cattivo lo può ancora mangiare! Riprova.',
+    fr: 'Oh non, comme ça le méchant robot peut encore le manger ! Réessaie.',
+    en: 'Oh no, the bad robot can still capture it like that! Try again.',
+  },
+
+  // ---------- Robot coins (piece values) ----------
+  planet_values: { it: 'Il pianeta delle monete', fr: 'La planète des pièces d\'or', en: 'The coin planet' },
+  value_intro: {
+    it: 'Ogni robot vale delle monete! Più monete vale, più è prezioso. Guarda le monete sui robot!',
+    fr: "Chaque robot vaut des pièces d'or ! Plus il vaut de pièces, plus il est précieux. Regarde les pièces sur les robots !",
+    en: 'Every robot is worth coins! The more coins, the more precious it is. Look at the coins on the robots!',
+  },
+  value_small: {
+    it: "Il pedone vale 1 moneta. Il cavallo e l'alfiere valgono 3 monete ciascuno.",
+    fr: 'Le pion vaut 1 pièce. Le cavalier et le fou valent 3 pièces chacun.',
+    en: 'The pawn is worth 1 coin. The knight and the bishop are worth 3 coins each.',
+  },
+  value_big: {
+    it: 'La torre vale 5 monete. E la regina, la più forte, vale ben 9 monete!',
+    fr: 'La tour vaut 5 pièces. Et la dame, la plus forte, vaut 9 pièces !',
+    en: 'The rook is worth 5 coins. And the queen, the strongest, is worth 9 coins!',
+  },
+  value_king: {
+    it: 'E il re? Il re non ha prezzo: è il tesoro più importante di tutti!',
+    fr: "Et le roi ? Le roi n'a pas de prix : c'est le trésor le plus important de tous !",
+    en: "And the king? The king is priceless: he's the most important treasure of all!",
+  },
+  value_game: {
+    it: 'Puoi mangiare più robot. Scegli quello che vale più monete!',
+    fr: 'Tu peux manger plusieurs robots. Choisis celui qui vaut le plus de pièces !',
+    en: 'You can capture several robots. Pick the one worth the most coins!',
+  },
+  value_trade: {
+    it: 'Attento! Se un robot cattivo è protetto, dopo che lo mangi ti mangiano. Non dare la regina da 9 monete per un pedone da 1!',
+    fr: "Attention ! Si un méchant robot est protégé, après l'avoir mangé, on te mange. Ne donne pas ta dame de 9 pièces pour un pion de 1 !",
+    en: "Careful! If a bad robot is protected, after you capture it, they capture you back. Don't give your 9-coin queen for a 1-coin pawn!",
+  },
+  value_trade_game: {
+    it: "Fai l'affare migliore! Conta le monete che vinci e quelle che perdi.",
+    fr: 'Fais la meilleure affaire ! Compte les pièces que tu gagnes et celles que tu perds.',
+    en: 'Make the best deal! Count the coins you win and the coins you lose.',
+  },
+  value_yes: {
+    it: ['Affare fatto! Hai preso il tesoro più grande!', 'Che affare! Bravissimo!'],
+    fr: ['Bonne affaire ! Tu as pris le plus gros trésor !', 'Quelle affaire ! Bravo !'],
+    en: ['Great deal! You took the biggest treasure!', 'What a deal! Well done!'],
+  },
+  value_no: {
+    it: "Mmm, c'era un affare migliore! Conta le monete e riprova.",
+    fr: 'Hmm, il y avait une meilleure affaire ! Compte les pièces et réessaie.',
+    en: 'Hmm, there was a better deal! Count the coins and try again.',
+  },
+
+  // ---------- Golden opening rules ----------
+  planet_opening: { it: 'Il pianeta della partenza', fr: 'La planète du départ', en: 'The starting planet' },
+  open_intro: {
+    it: "Pianeta della partenza! All'inizio della partita ci sono tre regole d'oro. Impariamole!",
+    fr: "Planète du départ ! Au début de la partie, il y a trois règles d'or. Apprenons-les !",
+    en: "Starting planet! At the start of a game there are three golden rules. Let's learn them!",
+  },
+  open_center: {
+    it: 'Regola uno: muovi i pedoni del centro! Così i tuoi robot hanno spazio per uscire.',
+    fr: 'Règle un : avance les pions du centre ! Comme ça, tes robots ont de la place pour sortir.',
+    en: 'Rule one: move the middle pawns! That gives your robots room to come out.',
+  },
+  open_center_game: {
+    it: 'Tocca a te! Muovi un pedone del centro.',
+    fr: 'À toi ! Avance un pion du centre.',
+    en: 'Your turn! Move a middle pawn.',
+  },
+  open_knights: {
+    it: 'Regola due: fai uscire i cavalli e gli alfieri dalla loro casetta, verso il centro!',
+    fr: 'Règle deux : fais sortir les cavaliers et les fous de leur maison, vers le centre !',
+    en: 'Rule two: bring the knights and bishops out of their home, toward the middle!',
+  },
+  open_knights_game: {
+    it: 'Fai uscire un cavallo o un alfiere!',
+    fr: 'Fais sortir un cavalier ou un fou !',
+    en: 'Bring out a knight or a bishop!',
+  },
+  open_castle: {
+    it: "Regola tre: fai presto l'arrocco, così il re è al sicuro nel suo castello!",
+    fr: "Règle trois : roque vite, comme ça le roi est à l'abri dans son château !",
+    en: 'Rule three: castle early, so the king is safe in his castle!',
+  },
+  open_castle_game: {
+    it: "Ora metti il re al sicuro: fai l'arrocco!",
+    fr: "Maintenant, mets le roi à l'abri : fais le roque !",
+    en: 'Now put the king somewhere safe: castle!',
+  },
+  open_quiz: {
+    it: "Quiz! Scegli una buona mossa che segue le regole d'oro.",
+    fr: "Quiz ! Choisis un bon coup qui suit les règles d'or.",
+    en: 'Quiz! Choose a good move that follows the golden rules.',
+  },
+  open_yes: {
+    it: ['Mossa da campione!', "Perfetto, regola d'oro rispettata!"],
+    fr: ['Un coup de champion !', "Parfait, règle d'or respectée !"],
+    en: ["A champion's move!", 'Perfect, golden rule followed!'],
+  },
+  open_no: {
+    it: "Mmm, questa non segue le regole d'oro: pedoni del centro, cavalli e alfieri fuori, arrocco. Riprova!",
+    fr: "Hmm, ce coup ne suit pas les règles d'or : pions du centre, cavaliers et fous dehors, roque. Réessaie !",
+    en: "Hmm, that doesn't follow the golden rules: middle pawns, knights and bishops out, castle. Try again!",
+  },
+
+  // ---------- Forks ----------
+  planet_fork: { it: 'Il pianeta della forchetta', fr: 'La planète de la fourchette', en: 'The fork planet' },
+  fork_intro: {
+    it: 'Pianeta della forchetta! Una forchetta è quando un tuo robot attacca due robot cattivi insieme.',
+    fr: "Planète de la fourchette ! Une fourchette, c'est quand ton robot attaque deux méchants robots en même temps.",
+    en: 'Fork planet! A fork is when one of your robots attacks two bad robots at the same time.',
+  },
+  fork_demo: {
+    it: 'Guarda: il cavallo salta e attacca il re e la regina! Il re deve scappare... e il cavallo mangia la regina!',
+    fr: 'Regarde : le cavalier saute et attaque le roi et la dame ! Le roi doit fuir... et le cavalier mange la dame !',
+    en: 'Look: the knight jumps and attacks the king and the queen! The king has to run... and the knight captures the queen!',
+  },
+  fork_game: {
+    it: 'Trova la forchetta! Con una mossa attacca due robot cattivi.',
+    fr: 'Trouve la fourchette ! En un coup, attaque deux méchants robots.',
+    en: 'Find the fork! In one move, attack two bad robots.',
+  },
+  fork_queen: {
+    it: 'Anche la regina sa fare la forchetta! Attacca due robot insieme.',
+    fr: 'La dame aussi sait faire la fourchette ! Attaque deux robots en même temps.',
+    en: 'The queen can fork too! Attack two robots at once.',
+  },
+  fork_pawn: {
+    it: 'Perfino il piccolo pedone sa fare la forchetta!',
+    fr: 'Même le petit pion sait faire la fourchette !',
+    en: 'Even the little pawn can fork!',
+  },
+  fork_yes: {
+    it: ['Forchetta! Due robot in pericolo!', 'Che forchetta! Bravissimo!'],
+    fr: ['Fourchette ! Deux robots en danger !', 'Quelle fourchette ! Bravo !'],
+    en: ['Fork! Two robots in danger!', 'What a fork! Well done!'],
+  },
+  fork_no: {
+    it: 'Mmm, così non attacchi due robot insieme. Cerca la forchetta!',
+    fr: "Hmm, comme ça tu n'attaques pas deux robots à la fois. Cherche la fourchette !",
+    en: "Hmm, that doesn't attack two robots at once. Look for the fork!",
+  },
+
+  // ---------- En passant ----------
+  planet_passant: { it: 'Il pianeta del fantasma', fr: 'La planète du fantôme', en: 'The ghost planet' },
+  passant_intro: {
+    it: 'Pianeta del fantasma! Ti insegno una mossa segreta del pedone: la presa al varco, en passant!',
+    fr: 'Planète du fantôme ! Je t\'apprends un coup secret du pion : la prise en passant !',
+    en: "Ghost planet! I'll teach you a secret pawn move: en passant!",
+  },
+  passant_demo: {
+    it: 'Il pedone cattivo fa due passi e si mette accanto al tuo. Ma il tuo pedone lo può mangiare lo stesso, andando in diagonale dietro di lui!',
+    fr: 'Le méchant pion avance de deux pas et se met à côté du tien. Mais ton pion peut quand même le manger, en allant en diagonale derrière lui !',
+    en: 'The bad pawn takes two steps and lands next to yours. But your pawn can still capture it, by moving diagonally behind it!',
+  },
+  passant_rule: {
+    it: 'Attento: si può fare solo subito, alla mossa dopo! Poi la magia sparisce.',
+    fr: 'Attention : on peut le faire seulement tout de suite, au coup suivant ! Après, la magie disparaît.',
+    en: 'Careful: you can only do it right away, on the very next move! After that the magic is gone.',
+  },
+  passant_game: {
+    it: 'Il pedone cattivo ha appena fatto due passi. Mangialo en passant!',
+    fr: 'Le méchant pion vient d\'avancer de deux pas. Mange-le en passant !',
+    en: 'The bad pawn just took two steps. Capture it en passant!',
+  },
+  passant_choose: {
+    it: 'Quale pedone ha il bersaglio? Mangialo con la mossa segreta!',
+    fr: 'Quel pion a la cible ? Mange-le avec le coup secret !',
+    en: 'Which pawn has the target? Capture it with the secret move!',
+  },
+  passant_two: {
+    it: 'Due dei tuoi pedoni possono farlo! Scegline uno.',
+    fr: 'Deux de tes pions peuvent le faire ! Choisis-en un.',
+    en: 'Two of your pawns can do it! Pick one.',
+  },
+
   // ---------- Games against Bib ----------
   game_pick: {
     it: 'Giochiamo una vera partita! Scegli quanto sono forte: dormiglione, normale o furbissimo!',

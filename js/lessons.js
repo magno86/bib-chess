@@ -22,7 +22,25 @@ export const PLANETS = [
   { id: 'hunt', piece: null, icon: '🎯', color: ['#ff9f9f', '#e03131'], part: 'bowtie', ready: true },
   { id: 'bonus', piece: null, icon: '🎁', color: ['#a5f3e8', '#0ca678'], part: 'rocket', ready: true },
   { id: 'mate', piece: null, icon: '🏆', color: ['#ffd8a8', '#c92a2a'], part: 'medal', ready: true },
+  // Chip the robot dog planets: each gives a piece of Bib's dog.
+  { id: 'protect', piece: null, icon: '🛡️', color: ['#b2f2bb', '#2b8a3e'], part: 'dog_body', ready: true },
+  { id: 'values', piece: null, icon: '🪙', color: ['#ffec99', '#e67700'], part: 'dog_head', ready: true },
+  { id: 'opening', piece: null, icon: '🏁', color: ['#d0bfff', '#5f3dc4'], part: 'dog_legs', ready: true },
+  { id: 'fork', piece: null, icon: '🍴', color: ['#99e9f2', '#0b7285'], part: 'dog_tail', ready: true },
+  { id: 'passant', piece: null, icon: '👻', color: ['#eebefa', '#862e9c'], part: 'dog_ears', ready: true },
 ];
+
+// Standard start position, then the listed moves (e.g. 'e2e4'); used for opening lessons.
+const START = {
+  a1: 'wR', b1: 'wN', c1: 'wB', d1: 'wQ', e1: 'wK', f1: 'wB', g1: 'wN', h1: 'wR',
+  a8: 'bR', b8: 'bN', c8: 'bB', d8: 'bQ', e8: 'bK', f8: 'bB', g8: 'bN', h8: 'bR',
+};
+for (const f of 'abcdefgh') { START[`${f}2`] = 'wP'; START[`${f}7`] = 'bP'; }
+function after(...moves) {
+  const b = { ...START };
+  for (const m of moves) { b[m.slice(2, 4)] = b[m.slice(0, 2)]; delete b[m.slice(0, 2)]; }
+  return b;
+}
 
 export const LESSONS = {
   pawn: [
@@ -129,6 +147,79 @@ export const LESSONS = {
     { type: 'demo', line: 'mate_demo', position: { a1: 'wR', g8: 'bK', f7: 'bP', g7: 'bP', h7: 'bP', g1: 'wK' }, moves: [['a1', 'a8']] },
     { type: 'game', line: 'mate_game1', position: { b1: 'wR', h8: 'bK', g7: 'bP', h7: 'bP', g1: 'wK' }, goal: 'mate' },
     { type: 'game', line: 'mate_game2', position: { g6: 'wK', a7: 'wQ', h8: 'bK' }, goal: 'mate' },
+  ],
+
+  // 🛡️ Protect your robot: the red-pulsing robot is attacked; move it to safety, capture the attacker, or defend it.
+  protect: [
+    { type: 'say', line: 'protect_intro', position: { e4: 'wR', c6: 'bB' }, protect: 'e4' },
+    { type: 'demo', line: 'protect_demo', position: { e4: 'wR', c6: 'bB' }, protect: 'e4', danger: true, moves: [['e4', 'e6']] },
+    { type: 'game', goal: 'safe', line: 'protect_away', position: { e4: 'wR', c6: 'bB' }, protect: 'e4', danger: true },
+    { type: 'game', goal: 'safe', line: 'protect_eat', position: { d4: 'wQ', e5: 'bP' }, protect: 'd4', danger: true },
+    { type: 'game', goal: 'safe', line: 'protect_away', position: { c4: 'wB', b5: 'bP', a6: 'bB', e8: 'bR', f7: 'bN' }, protect: 'c4', danger: true },
+    { type: 'game', goal: 'safe', line: 'protect_friend', position: { e4: 'wP', b1: 'wN', e8: 'bR' }, protect: 'e4' },
+    { type: 'game', goal: 'safe', line: 'protect_choose', position: { d1: 'wQ', e3: 'bN', a4: 'bB', h5: 'bR' }, protect: 'd1', danger: true },
+  ],
+
+  // 🪙 Robot coins: piece values and good trades. `coins` shows each robot's value.
+  values: [
+    { type: 'say', line: 'value_intro', coins: true, position: { a4: 'wP', c4: 'wN', d4: 'wB', f4: 'wR', h4: 'wQ' } },
+    { type: 'say', line: 'value_small', coins: true, position: { a4: 'wP', c4: 'wN', d4: 'wB' }, focus: 'a4' },
+    { type: 'say', line: 'value_big', coins: true, position: { f4: 'wR', h4: 'wQ' }, focus: 'h4' },
+    { type: 'say', line: 'value_king', coins: true, position: { e4: 'wK' }, focus: 'e4' },
+    { type: 'game', goal: 'best', line: 'value_game', coins: true, position: { d4: 'wN', c6: 'bP', f5: 'bR' } },
+    { type: 'game', goal: 'best', line: 'value_game', coins: true, position: { d1: 'wQ', d5: 'bN', a4: 'bP', g4: 'bR' } },
+    { type: 'say', line: 'value_trade', coins: true, position: { d1: 'wQ', d6: 'bP', e7: 'bP' }, focus: 'd6' },
+    { type: 'game', goal: 'best', line: 'value_trade_game', coins: true, position: { d1: 'wQ', d6: 'bP', e7: 'bP', h5: 'bN' } },
+    { type: 'game', goal: 'best', line: 'value_trade_game', coins: true, position: { c1: 'wB', h1: 'wR', f4: 'bQ', g5: 'bP', h7: 'bR' } },
+    { type: 'game', goal: 'best', line: 'value_trade_game', coins: true, position: { e4: 'wP', b1: 'wN', d5: 'bR', e6: 'bP', c3: 'bN' } },
+  ],
+
+  // 🏁 Golden opening rules: middle pawns, knights and bishops out, castle early.
+  opening: [
+    { type: 'say', line: 'open_intro', position: after() },
+    { type: 'demo', line: 'open_center', position: after(), highlight: ['d4', 'e4', 'd5', 'e5'], moves: [['e2', 'e4']] },
+    { type: 'game', goal: 'accept', line: 'open_center_game', position: after(), highlight: ['d4', 'e4', 'd5', 'e5'], accept: ['e2e4', 'e2e3', 'd2d4', 'd2d3'] },
+    { type: 'demo', line: 'open_knights', position: after('e2e4', 'e7e5'), moves: [['g1', 'f3'], ['f1', 'c4']] },
+    {
+      type: 'game', goal: 'accept', line: 'open_knights_game', position: after('e2e4', 'e7e5'),
+      accept: ['g1f3', 'b1c3', 'f1c4', 'f1b5', 'f1e2', 'f1d3', 'g1e2'],
+    },
+    { type: 'demo', line: 'open_castle', castling: true, position: after('e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'), moves: [['e1', 'g1']] },
+    {
+      type: 'game', goal: 'accept', line: 'open_castle_game', castling: true,
+      position: after('d2d4', 'd7d5', 'g1f3', 'g8f6', 'e2e3', 'e7e6', 'f1d3', 'f8d6'), accept: ['e1g1'],
+    },
+    {
+      type: 'game', goal: 'accept', line: 'open_quiz', castling: true, position: after('e2e4', 'e7e5', 'g1f3', 'b8c6'),
+      accept: ['f1c4', 'f1b5', 'f1e2', 'b1c3', 'd2d4', 'd2d3'],
+    },
+  ],
+
+  // 🍴 Forks: one robot attacks two bad robots at once.
+  fork: [
+    { type: 'say', line: 'fork_intro', position: { d5: 'wN', e7: 'bK', c7: 'bQ' }, focus: 'd5' },
+    { type: 'demo', line: 'fork_demo', position: { c3: 'wN', e7: 'bK', c7: 'bQ' }, moves: [['c3', 'd5'], ['e7', 'e6'], ['d5', 'c7']] },
+    { type: 'game', goal: 'fork', line: 'fork_game', position: { e4: 'wN', b7: 'bR', f7: 'bQ' } },
+    { type: 'game', goal: 'fork', line: 'fork_game', position: { b5: 'wN', a8: 'bR', e8: 'bK' } },
+    { type: 'game', goal: 'fork', line: 'fork_queen', position: { d1: 'wQ', a5: 'bR', h5: 'bB' } },
+    { type: 'game', goal: 'fork', line: 'fork_pawn', position: { e2: 'wP', d5: 'bN', f5: 'bB' } },
+    { type: 'game', goal: 'fork', line: 'fork_game', position: { g4: 'wN', d7: 'bQ', h7: 'bR', e3: 'bP' } },
+  ],
+
+  // 👻 En passant: capture a pawn that just jumped two squares past yours. `last` shows that move.
+  passant: [
+    { type: 'say', line: 'passant_intro', position: { e5: 'wP', d7: 'bP' }, focus: 'e5' },
+    { type: 'demo', line: 'passant_demo', position: { e5: 'wP', d7: 'bP' }, moves: [['d7', 'd5'], ['e5', 'd6', 'd5']] },
+    { type: 'say', line: 'passant_rule', position: { e5: 'wP', d5: 'bP' }, last: ['d7', 'd5'] },
+    { type: 'game', goal: 'target', line: 'passant_game', position: { e5: 'wP', d5: 'bP' }, last: ['d7', 'd5'], target: 'd5', ep: { to: 'd6', capture: 'd5' } },
+    {
+      type: 'game', goal: 'target', line: 'passant_choose', position: { c5: 'wP', b5: 'bP', e4: 'wP', d5: 'bN' },
+      last: ['b7', 'b5'], target: 'b5', ep: { to: 'b6', capture: 'b5' },
+    },
+    {
+      type: 'game', goal: 'target', line: 'passant_two', position: { f5: 'wP', h5: 'wP', g5: 'bP' },
+      last: ['g7', 'g5'], target: 'g5', ep: { to: 'g6', capture: 'g5' },
+    },
   ],
 };
 
