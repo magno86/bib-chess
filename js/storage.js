@@ -28,7 +28,8 @@ function defaults() {
     },
     games: {
       levels: {}, // level: { wins, played }
-      current: null, // { level, moves: [{ from, to }] } — the game in progress
+      current: null, // { level, moves: [{ from, to }] } — the game in progress (level 'duo' = two players)
+      duo: { white: 0, black: 0, draws: 0 }, // two-player results
     },
     meta: {
       createdAt: new Date().toISOString(),

@@ -50,3 +50,4 @@ Parent area: **press and hold the ⚙️ button for 1.5 seconds** on the home sc
 3. ✅ Surprise planet (promotion, castling) and Checkmate planet (check, checkmate in one)
 4. ✅ Chip the robot dog planets: 🛡️ protect your robot, 🪙 robot coins (piece values), 🏁 golden opening rules, 🍴 forks, 👻 en passant
 5. ✅ Full games against Bib (🎮 on the home screen): 3 strengths, hint, undo, auto-saved game in progress
+6. ✅ Play with Daddy: two players on one phone, Bib as referee, score kept

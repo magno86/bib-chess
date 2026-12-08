@@ -334,6 +334,19 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .lv-go { font-size: 54px; color: #fff; text-align: center; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
 .tray { width: min(94vw, 52dvh, 520px); min-height: 24px; display: flex; flex-wrap: wrap; gap: 0; }
 .tray svg { width: 24px; height: 24px; }
+.tray.turn { border-radius: 10px; box-shadow: 0 0 0 3px var(--primary); }
+.lv-kings { display: flex; align-items: center; gap: 4px; }
+.lv-kings svg { width: 46px; height: 46px; filter: drop-shadow(0 2px 1px rgba(0,0,0,.35)); }
+.lv-kings b { font-size: 24px; }
+.duo-score { display: flex; align-items: center; gap: 2px; font-size: 20px; }
+.duo-score svg { width: 26px; height: 26px; }
+.turn-badge {
+  width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  background: #eaf2ff; box-shadow: 0 0 0 4px var(--primary), 0 0 18px var(--primary);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.turn-badge.black { background: #3a3a46; }
+.turn-badge svg { width: 54px; height: 54px; }
 .game .bib-area { min-height: 84px; }
 .game .board { width: min(94vw, 48dvh, 520px); }
 .game .tray { width: min(94vw, 48dvh, 520px); }

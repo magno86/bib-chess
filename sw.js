@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline.
 // Bump VERSION whenever files change so phones pick up the new version.
-const VERSION = 'bib-v7';
+const VERSION = 'bib-v8';
 const FILES = [
   './',
   'index.html',

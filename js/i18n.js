@@ -732,9 +732,49 @@ const T = {
 
   // ---------- Games against Bib ----------
   game_pick: {
-    it: 'Giochiamo una vera partita! Scegli quanto sono forte: dormiglione, normale o furbissimo!',
-    fr: 'Jouons une vraie partie ! Choisis ma force : endormi, normal ou super malin !',
-    en: "Let's play a real game! Choose how strong I am: sleepy, normal or super clever!",
+    it: 'Giochiamo una vera partita! Scegli quanto sono forte: dormiglione, normale o furbissimo. Oppure gioca con papà!',
+    fr: 'Jouons une vraie partie ! Choisis ma force : endormi, normal ou super malin. Ou bien joue avec papa !',
+    en: "Let's play a real game! Choose how strong I am: sleepy, normal or super clever. Or play with Daddy!",
+  },
+  duo_start: {
+    it: "Partita con papà! I robot bianchi cominciano. Passatevi il telefono a ogni mossa: io faccio l'arbitro!",
+    fr: "Partie avec papa ! Les robots blancs commencent. Passez-vous le téléphone à chaque coup : moi, je suis l'arbitre !",
+    en: "Game with Daddy! The white robots go first. Pass the phone after every move: I'll be the referee!",
+  },
+  duo_resume: {
+    it: 'Continuiamo la partita con papà!',
+    fr: 'On continue la partie avec papa !',
+    en: "Let's continue the game with Daddy!",
+  },
+  duo_turn_w: {
+    it: 'Tocca ai robot bianchi!',
+    fr: 'Au tour des robots blancs !',
+    en: "White robots' turn!",
+  },
+  duo_turn_b: {
+    it: 'Tocca ai robot neri!',
+    fr: 'Au tour des robots noirs !',
+    en: "Black robots' turn!",
+  },
+  duo_check: {
+    it: 'Scacco! Attenzione, salva il re!',
+    fr: 'Échec ! Attention, sauve le roi !',
+    en: 'Check! Careful, save the king!',
+  },
+  duo_capture: {
+    it: ['Gnam! Robot mangiato!', 'Che mossa!', 'Bip bip, preso!'],
+    fr: ['Miam ! Robot mangé !', 'Quel coup !', 'Bip bip, attrapé !'],
+    en: ['Yum! Robot captured!', 'What a move!', 'Beep beep, got it!'],
+  },
+  duo_win_white: {
+    it: 'Scacco matto! Vincono i robot bianchi! Bravissimi tutti e due!',
+    fr: 'Échec et mat ! Les robots blancs gagnent ! Bravo à tous les deux !',
+    en: 'Checkmate! The white robots win! Well played, both of you!',
+  },
+  duo_win_black: {
+    it: 'Scacco matto! Vincono i robot neri! Bravissimi tutti e due!',
+    fr: 'Échec et mat ! Les robots noirs gagnent ! Bravo à tous les deux !',
+    en: 'Checkmate! The black robots win! Well played, both of you!',
   },
   game_pick_resume: {
     it: 'Tocca la freccia per continuare la nostra partita, o scegli una partita nuova!',
