@@ -1,0 +1,15 @@
+{
+  "name": "Bib Scacchi",
+  "short_name": "Bib",
+  "description": "Impara gli scacchi con Bib, il robot!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14123a",
+  "theme_color": "#14123a",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

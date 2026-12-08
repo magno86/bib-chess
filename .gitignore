@@ -1,0 +1,8 @@
+# Local Claude Code settings (not part of the app)
+.claude/
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
