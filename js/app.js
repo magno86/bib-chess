@@ -11,13 +11,14 @@ import { renderLesson } from './lesson.js';
 import { renderGarage } from './garage.js';
 import { renderParent } from './parent.js';
 import { renderPlay } from './play.js';
+import { renderSanta } from './santa.js';
 
 const app = document.getElementById('app');
 let cleanup = null;
 
 const SCREENS = {
   welcome: renderWelcome, home: renderHome, map: renderMap, lesson: renderLesson,
-  garage: renderGarage, parent: renderParent, play: renderPlay,
+  garage: renderGarage, parent: renderParent, play: renderPlay, santa: renderSanta,
 };
 
 function go(name, params = {}) {
@@ -91,6 +92,8 @@ function renderWelcome(root) {
     done = true;
     unlockAudio();
     update((s) => { s.settings.playerName = name; s.settings.nameAsked = true; });
+    // First time ever: Santa's Christmas message (he greets the child by name himself).
+    if (!getState().settings.santaSeen) { go('santa'); return; }
     if (name) {
       input.blur();
       play('bigwin');

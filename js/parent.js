@@ -69,6 +69,10 @@ export function renderParent(root, _params, go) {
     s.settings.gender,
     (v) => update((st) => { st.settings.gender = v; }),
   )));
+  const santaBtn = h('<button class="btn"></button>');
+  santaBtn.textContent = t('p_santa');
+  santaBtn.addEventListener('click', () => go('santa'));
+  c0.appendChild(santaBtn);
 
   // --- Language & look
   const c1 = card(t('p_lang'));

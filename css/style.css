@@ -216,6 +216,34 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .name-input.small { height: 50px; font-size: 22px; border-width: 3px; max-width: none; flex: none; width: 100%; }
 .skip-btn { opacity: .55; width: 44px; height: 44px; font-size: 20px; }
 
+/* ---------- Santa's Christmas message ---------- */
+.santa-screen {
+  position: relative; overflow: hidden; justify-content: flex-end; gap: 10px;
+  background: radial-gradient(circle at 50% 110%, #2d6a4f 0 22%, transparent 23%),
+              linear-gradient(180deg, #0b1a3a, #1e3a6e 70%, #2d6a4f);
+}
+.snow { position: absolute; inset: 0; pointer-events: none; }
+.snow i { position: absolute; top: -30px; color: #fff; opacity: .85; animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform: translateY(110dvh) rotate(360deg); } }
+.santa-bubble { position: relative; z-index: 2; flex: none; width: 100%; max-width: 480px; font-size: 18px; text-align: center; margin-bottom: 8px; }
+.santa-bubble::after {
+  content: ""; position: absolute; bottom: -10px; left: 50%; margin-left: -10px;
+  border: 10px solid transparent; border-top-color: #fff; border-bottom: 0;
+}
+.santa-bubble.hidden { visibility: hidden; }
+.santa { position: relative; z-index: 1; width: min(70vw, 300px); animation: santain 1s cubic-bezier(.3,1.4,.6,1); }
+@keyframes santain { from { transform: translateY(70%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.santa-svg { width: 100%; height: auto; display: block; overflow: visible; animation: hover 3s ease-in-out infinite; }
+.santa-mouth { transform-box: fill-box; transform-origin: center; }
+.santa.talking .santa-mouth { animation: talk .25s ease-in-out infinite alternate; }
+.santa-arm-l { transform-box: fill-box; transform-origin: right bottom; animation: santawave 1.2s ease-in-out infinite alternate; }
+.santa.wave .santa-arm-l { animation-duration: .35s; }
+@keyframes santawave { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+.santa-pompom { transform-box: fill-box; transform-origin: center; animation: twinkle 2s ease-in-out infinite; }
+.santa-bib { position: absolute; z-index: 3; left: 12px; right: 12px; top: calc(var(--safe-top) + 14px); opacity: 0; transform: translateX(-30px); transition: all .5s; }
+.santa-bib.in { opacity: 1; transform: none; }
+.santa-screen .controls { position: relative; z-index: 2; }
+
 /* ---------- Map ---------- */
 .map .bib-area { position: sticky; top: 0; z-index: 5; padding: 6px 0; background: linear-gradient(var(--bg1) 70%, transparent); }
 .planets { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 8px 0 40px; position: relative; }

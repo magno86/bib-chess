@@ -19,6 +19,7 @@ function defaults() {
       playerName: '', // the child's name, used by Bib
       gender: '', // 'm' | 'f' | '' — picks words like bravissimo/bravissima
       nameAsked: false, // the welcome screen asking the name was shown
+      santaSeen: false, // Santa's Christmas message was played
     },
     progress: {
       // lessonId: { done: bool, stars: 0..3, plays: n }

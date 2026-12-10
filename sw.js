@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline.
 // Bump VERSION whenever files change so phones pick up the new version.
-const VERSION = 'bib-v11';
+const VERSION = 'bib-v12';
 const FILES = [
   './',
   'index.html',
@@ -20,6 +20,7 @@ const FILES = [
   'js/parent.js',
   'js/pieces.js',
   'js/robot.js',
+  'js/santa.js',
   'js/sfx.js',
   'js/speech.js',
   'js/storage.js',

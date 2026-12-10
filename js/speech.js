@@ -52,7 +52,8 @@ function finish() {
   resolve();
 }
 
-export function speak(text) {
+// opts: { pitch, rate } to override the voice settings (e.g. Santa's deep voice).
+export function speak(text, opts = {}) {
   stop();
   return new Promise((resolve) => {
     // Safety net: some browsers never fire "end". Estimate the duration.
@@ -69,8 +70,8 @@ export function speak(text) {
     const v = pickVoice(tag);
     if (v) u.voice = v;
     const s = getState().settings;
-    u.rate = s.rate;
-    u.pitch = s.pitch;
+    u.rate = opts.rate ?? s.rate;
+    u.pitch = opts.pitch ?? s.pitch;
     const mine = current;
     u.onend = () => { if (current === mine) finish(); };
     u.onerror = () => { if (current === mine) finish(); };

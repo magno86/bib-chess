@@ -27,6 +27,49 @@ const T = {
     fr: 'Salut {name} ! Je suis Bib, le robot des échecs ! Tu veux jouer avec moi ?',
     en: "Hi {name}! I'm Bib, the chess robot! Do you want to play with me?",
   },
+  // ---------- Santa's Christmas message (shown once after the name) ----------
+  // {kid} = the child's name, or "this boy/girl" when no name was given.
+  santa_1: {
+    it: 'Oh oh oh! Ciao {name}! Sono Babbo Natale!',
+    fr: "Ho ho ho ! Bonjour {name} ! C'est moi, le Père Noël !",
+    en: "Ho ho ho! Hello {name}! It's me, Santa Claus!",
+  },
+  santa_2: {
+    it: "Questo gioco non l'ho comprato in un negozio, no no no! L'ha costruito apposta per te il mio elfo ingegnere: il super-mega-iper-intelligentissimo Elfo Tesoiz!",
+    fr: "Ce jeu, je ne l'ai pas acheté dans un magasin, non non non ! C'est mon lutin ingénieur qui l'a fabriqué exprès pour toi : le super-méga-hyper-intelligentissime Lutin Tesoiz !",
+    en: "I didn't buy this game in a shop, no no no! My engineer elf built it just for you: the super-duper-mega-clever Elf Tesoiz!",
+  },
+  santa_3: {
+    it: 'Ha lavorato giorno e notte, con un cacciavite, tre biscotti e una tazza di cioccolata calda... e alla fine, puff, è nato Bib!',
+    fr: 'Il a travaillé jour et nuit, avec un tournevis, trois biscuits et une tasse de chocolat chaud... et à la fin, pouf, Bib est né !',
+    en: 'He worked day and night, with a screwdriver, three cookies and a mug of hot chocolate... and in the end, poof, Bib was born!',
+  },
+  santa_4: {
+    it: "Adesso ti dico un segreto... Quest'anno, sulla mia lista, eri {scritto|scritta} un po' nella colonna dei bravi... e un po' nella colonna dei carletti!",
+    fr: 'Maintenant, je te dis un secret... Cette année, sur ma liste, tu étais un peu dans la colonne des enfants sages... et un peu dans la colonne des petits clowns !',
+    en: 'Now let me tell you a secret... This year, on my list, you were a little bit in the good column... and a little bit in the cheeky monkey column!',
+  },
+  santa_5: {
+    it: "Ma l'elfo Tesoiz ha detto: «Babbo, {kid} è un po' {carletto|carletta}, però è {simpaticissimo|simpaticissima}! {Facciamogli|Facciamole} un regalo speciale!» E io ho detto: ma certo! Oh oh oh!",
+    fr: "Mais le lutin Tesoiz a dit : « Père Noël, {kid} fait un peu le clown, mais {il|elle} est tellement drôle ! Faisons-lui un cadeau spécial ! » Et moi, j'ai dit : bien sûr ! Ho ho ho !",
+    en: 'But Elf Tesoiz said: "Santa, {kid} is a bit of a cheeky monkey, but {he|she} is super funny! Let\'s give {him|her} a special present!" And I said: of course! Ho ho ho!',
+  },
+  santa_6: {
+    it: 'Promettimi solo una cosa: gioca tanto con Bib, diventa {un campione|una campionessa} di scacchi... e fai un pochino meno {il carletto|la carletta}! Buon Natale, {name}!',
+    fr: 'Promets-moi juste une chose : joue beaucoup avec Bib, deviens {un champion|une championne} des échecs... et fais un tout petit peu moins le clown ! Joyeux Noël, {name} !',
+    en: 'Promise me just one thing: play lots with Bib, become a chess champion... and be a tiny bit less of a cheeky monkey! Merry Christmas, {name}!',
+  },
+  santa_bib: {
+    it: 'Bip bip! Grazie Babbo Natale! Andiamo a giocare, {name}!',
+    fr: 'Bip bip ! Merci Père Noël ! Allons jouer, {name} !',
+    en: "Beep beep! Thank you, Santa! Let's go and play, {name}!",
+  },
+  p_santa: {
+    it: '🎅 Rivedi il messaggio di Babbo Natale',
+    fr: '🎅 Revoir le message du Père Noël',
+    en: "🎅 Replay Santa's message",
+  },
+
   // Easter egg: tap Bib 4+ times quickly on the home screen. One line is picked, never repeating until all are used.
   easter: {
     it: [
@@ -1035,6 +1078,11 @@ export function t(key, vars, index) {
   let v = entry[lang()] ?? entry.it;
   if (Array.isArray(v)) v = v[index ?? Math.floor(Math.random() * v.length)] ?? v[0];
   if (vars) for (const [k, val] of Object.entries(vars)) v = v.replaceAll(`{${k}}`, val);
+  // {kid}: the name, or "this boy / this girl" when there is no name.
+  if (v.includes('{kid}')) {
+    const kid = { it: '{questo bambino|questa bambina}', fr: '{ce garçon|cette fille}', en: '{this boy|this girl}' }[lang()];
+    v = v.replaceAll('{kid}', playerName() || kid);
+  }
   // Boy/girl forms: "{Bravissimo|Bravissima}" → first for a boy (and when not set), second for a girl.
   const girl = getState().settings.gender === 'f';
   v = v.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, boy, girlForm) => (girl ? girlForm : boy));
