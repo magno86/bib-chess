@@ -36,6 +36,7 @@ const SOUNDS = {
   bigwin: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.22, 'square', 0.07)),
   beep: () => { tone(1000, 0, 0.07, 'square', 0.05); tone(1400, 0.09, 0.07, 'square', 0.05); },
   locked: () => tone(180, 0, 0.25, 'square', 0.06),
+  boing: () => { tone(180, 0, 0.25, 'sine', 0.14, 900); tone(900, 0.25, 0.35, 'sine', 0.12, 220); tone(1400, 0.05, 0.06, 'square', 0.04); },
   bark: () => { tone(620, 0, 0.09, 'square', 0.08, 330); tone(660, 0.16, 0.11, 'square', 0.08, 300); },
   check: () => { tone(880, 0, 0.12, 'square', 0.08); tone(880, 0.16, 0.12, 'square', 0.08); },
   transform: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.07, 0.15, 'sine', 0.1)),

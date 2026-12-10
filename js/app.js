@@ -1,8 +1,8 @@
 // App entry: screens (home, map, lesson, garage, parent) and navigation.
 
 import { getState, update } from './storage.js';
-import { t, cleanName } from './i18n.js';
-import { mountBib, say, mood, silence } from './bib.js';
+import { t, cleanName, variantCount } from './i18n.js';
+import { mountBib, say, sayText, repeat, mood, silence } from './bib.js';
 import { play, unlockAudio } from './sfx.js';
 import { PLANETS, LESSONS, isUnlocked } from './lessons.js';
 import { pieceSVG } from './pieces.js';
@@ -112,6 +112,34 @@ function renderWelcome(root) {
   });
 }
 
+// ---------- Easter egg: tap Bib 4+ times quickly on the home screen ----------
+const EASTER_TAPS = 4;
+const EASTER_WINDOW_MS = 1500;
+let tapTimes = [];
+let easterBag = []; // shuffled line numbers still to use, so lines don't repeat
+
+function bibTapped() {
+  const now = Date.now();
+  tapTimes = tapTimes.filter((tm) => now - tm < EASTER_WINDOW_MS);
+  tapTimes.push(now);
+  if (tapTimes.length >= EASTER_TAPS) {
+    tapTimes = [];
+    if (!easterBag.length) {
+      easterBag = [...Array(variantCount('easter')).keys()];
+      for (let i = easterBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [easterBag[i], easterBag[j]] = [easterBag[j], easterBag[i]];
+      }
+    }
+    unlockAudio();
+    play('boing');
+    mood('dizzy', 2600);
+    sayText(t('easter', null, easterBag.pop()));
+  } else if (tapTimes.length === 1) {
+    repeat(); // a single tap still repeats what Bib said
+  }
+}
+
 function renderHome(root, { quiet = false } = {}) {
   root.innerHTML = '';
   const screen = h('<section class="screen home"></section>');
@@ -128,7 +156,7 @@ function renderHome(root, { quiet = false } = {}) {
   actions.append(garageBtn, playBtn, gameBtn);
   screen.append(bar, title, bibArea, actions);
   root.appendChild(screen);
-  mountBib(bibArea, { size: 'big' });
+  mountBib(bibArea, { size: 'big', onTap: bibTapped });
   // Speech can only start after a tap on most phones: say hello when Bib is tapped or on first tap.
   const greet = () => { unlockAudio(); mood('happy'); say('hello'); };
   if (quiet) return; // just greeted on the welcome screen

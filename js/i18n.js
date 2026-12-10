@@ -27,6 +27,75 @@ const T = {
     fr: 'Salut {name} ! Je suis Bib, le robot des échecs ! Tu veux jouer avec moi ?',
     en: "Hi {name}! I'm Bib, the chess robot! Do you want to play with me?",
   },
+  // Easter egg: tap Bib 4+ times quickly on the home screen. One line is picked, never repeating until all are used.
+  easter: {
+    it: [
+      '{name}, non fare {il carletto|la carletta}!!!',
+      'Ehi! Mi fai il solletico ai circuiti!',
+      'Basta, basta! Mi si sono incrociati i bulloni!',
+      '{name}, guarda che ti mangio come un pedone!',
+      'Ahia! Non sono mica un campanello!',
+      'Uffa! Adesso ti faccio scacco al naso!',
+      "Bip... bop... bup... mi gira la testa! Dov'è la scacchiera?",
+      'Errore 404: pazienza non trovata!',
+      'Attenzione, attenzione! Robot in modalità frullatore!',
+      'Ho visto le stelle... e anche qualche alfiere!',
+      '{name}, se continui mi trasformo in una lavatrice!',
+      'Così mi consumi i pulsanti!',
+      'Ti avviso: anche il re si arrabbia quando lo tocchi troppo!',
+      'Bip bip! Chiamo Chip, il mio cane robot, che ti fa le coccole!',
+      'Il mio cervello elettronico dice: {questo bambino|questa bambina} è un terremoto!',
+      '{name}, sei più veloce di un cavallo che salta!',
+      'Se mi tocchi ancora, la prossima partita la vinco io con un pedone solo!',
+      '{Attento|Attenta}, sto per fare un rutto robotico... BUUURP-BIP!',
+      '{Fermo|Ferma}! Sto aggiornando il sistema... 1%... 2%... scherzo!',
+      '{name}, smettila, o dico a papà che hai mangiato tutti i biscotti!',
+    ],
+    fr: [
+      '{name}, arrête de faire le clown !!!',
+      'Hé ! Tu chatouilles mes circuits !',
+      'Stop, stop ! Mes boulons sont tout emmêlés !',
+      '{name}, attention, je vais te manger comme un pion !',
+      'Aïe ! Je ne suis pas une sonnette !',
+      'Pfff ! Je vais faire échec à ton nez !',
+      "Bip... bop... boup... j'ai la tête qui tourne ! Où est l'échiquier ?",
+      'Erreur 404 : patience introuvable !',
+      'Attention, attention ! Robot en mode mixeur !',
+      "J'ai vu trente-six chandelles... et quelques fous !",
+      '{name}, si tu continues, je me transforme en machine à laver !',
+      'Tu vas user mes boutons !',
+      'Je te préviens : même le roi se fâche quand on le touche trop !',
+      "Bip bip ! J'appelle Chip, mon chien robot, pour qu'il te fasse des câlins !",
+      'Mon cerveau électronique dit : {ce garçon|cette fille} est une vraie tornade !',
+      "{name}, tu es plus rapide qu'un cavalier qui saute !",
+      'Si tu me touches encore, je gagne la prochaine partie avec un seul pion !',
+      'Attention, je vais faire un rot de robot... BEUUURP-BIP !',
+      'Stop ! Mise à jour du système... 1 %... 2 %... je rigole !',
+      '{name}, arrête, ou je dis à papa que tu as mangé tous les biscuits !',
+    ],
+    en: [
+      '{name}, stop being a cheeky monkey!!!',
+      "Hey! You're tickling my circuits!",
+      'Stop, stop! My bolts are all tangled up!',
+      "{name}, watch out, I'll capture you like a pawn!",
+      "Ouch! I'm not a doorbell!",
+      "Hmph! I'm going to put your nose in check!",
+      "Beep... boop... bop... my head is spinning! Where's the chessboard?",
+      'Error 404: patience not found!',
+      'Warning, warning! Robot in blender mode!',
+      "I'm seeing stars... and a few bishops too!",
+      "{name}, if you keep going, I'll turn into a washing machine!",
+      "You're going to wear out my buttons!",
+      "I'm warning you: even the king gets grumpy when you poke him too much!",
+      "Beep beep! I'm calling Chip, my robot dog, to give you cuddles!",
+      'My electronic brain says: this kid is a little tornado!',
+      "{name}, you're faster than a jumping knight!",
+      "Poke me again and I'll win the next game with just one pawn!",
+      "Careful, I'm about to do a robot burp... BUUURP-BEEP!",
+      'Freeze! Updating system... 1%... 2%... just kidding!',
+      "{name}, stop it, or I'll tell Daddy you ate all the cookies!",
+    ],
+  },
   name_ask: {
     it: 'Ciao! Io sono Bib, il robot degli scacchi! Come ti chiami? Chiedi a mamma o papà di scrivere il tuo nome qui sotto.',
     fr: "Salut ! Je suis Bib, le robot des échecs ! Comment tu t'appelles ? Demande à maman ou papa d'écrire ton prénom ici.",
@@ -959,20 +1028,29 @@ export function speechLang() {
   return (LANGS.find((l) => l.id === lang()) || LANGS[0]).speech;
 }
 
-// t('key') → string (random pick if array). vars: { name: value } replaces {name}.
-export function t(key, vars) {
+// t('key') → string (random pick if array, or the one at `index`). vars: { x: value } replaces {x}.
+export function t(key, vars, index) {
   const entry = T[key];
   if (!entry) return key;
   let v = entry[lang()] ?? entry.it;
-  if (Array.isArray(v)) v = v[Math.floor(Math.random() * v.length)];
+  if (Array.isArray(v)) v = v[index ?? Math.floor(Math.random() * v.length)] ?? v[0];
   if (vars) for (const [k, val] of Object.entries(vars)) v = v.replaceAll(`{${k}}`, val);
   // Boy/girl forms: "{Bravissimo|Bravissima}" → first for a boy (and when not set), second for a girl.
   const girl = getState().settings.gender === 'f';
   v = v.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, boy, girlForm) => (girl ? girlForm : boy));
   // The child's name: "Bravo, {name}!" → "Bravo, Leo!", or "Bravo!" when no name is set.
   const name = playerName();
-  v = name ? v.replaceAll('{name}', name) : v.replace(/,?\s*\{name\}/g, '');
-  return v;
+  if (name) return v.replaceAll('{name}', name);
+  // No name: "{name}, stop it!" → "Stop it!"; "Bravo, {name}!" → "Bravo!"
+  return v
+    .replace(/^\{name\}\s*,\s*(\p{L})/u, (_, ch) => ch.toLocaleUpperCase())
+    .replace(/,?\s*\{name\}/g, '');
+}
+
+// How many variants a sentence has (for picking without repeats).
+export function variantCount(key) {
+  const v = T[key]?.[lang()] ?? T[key]?.it;
+  return Array.isArray(v) ? v.length : 1;
 }
 
 export function playerName() {

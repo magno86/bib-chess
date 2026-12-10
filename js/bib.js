@@ -54,13 +54,14 @@ onTalking((on) => {
 });
 
 // Puts Bib into `container`. Only one Bib is active at a time (the one on screen).
-export function mountBib(container, { size = 'small' } = {}) {
+// onTap: what tapping Bib does (default: repeat the last sentence).
+export function mountBib(container, { size = 'small', onTap = null } = {}) {
   const root = document.createElement('div');
   root.className = `bib bib-${size}`;
   root.innerHTML = `<div class="bubble" hidden></div><button class="bib-body" aria-label="Bib">${bibSVG()}</button>`;
   container.appendChild(root);
   const bubble = root.querySelector('.bubble');
-  root.querySelector('.bib-body').addEventListener('click', () => repeat());
+  root.querySelector('.bib-body').addEventListener('click', () => (onTap ? onTap() : repeat()));
   active = { root, bubble };
   return root;
 }
@@ -90,7 +91,7 @@ export function repeat() {
 export function mood(name, ms = 1600) {
   if (!active) return;
   const r = active.root;
-  r.classList.remove('happy', 'oops', 'dance');
+  r.classList.remove('happy', 'oops', 'dance', 'dizzy', 'thinking');
   void r.offsetWidth;
   r.classList.add(name);
   clearTimeout(moodTimer);
