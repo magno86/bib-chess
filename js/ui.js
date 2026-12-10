@@ -74,6 +74,48 @@ export function confirmModal(text) {
   ]);
 }
 
+// "Grown-ups only" check before the parent area: two quick math questions a 7-year-old can't answer.
+// 1) a square root (√49), 2) "c + a × b", where multiplication must be done first.
+// Resolves true only if both answers are right.
+export function mathGate() {
+  const rnd = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const r = rnd(4, 12);
+  const [a, b, c] = [rnd(2, 9), rnd(2, 9), rnd(2, 9)];
+  const questions = [
+    { text: `√${r * r} =`, answer: r },
+    { text: `${c} + ${a} × ${b} =`, answer: c + a * b }, // not (c + a) × b
+  ];
+  return new Promise((resolve) => {
+    const root = document.getElementById('modal-root');
+    const box = h(`<div class="modal-back"><form class="modal gate" autocomplete="off">
+        <h2 class="gate-title"></h2><p class="gate-hint"></p>
+        ${questions.map((q, i) => `<label class="gate-q"><span>${q.text}</span>
+          <input name="q${i}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" required></label>`).join('')}
+        <p class="gate-wrong" hidden></p>
+        <div class="modal-btns"><button type="button" class="btn cancel"></button><button type="submit" class="btn primary">✓</button></div>
+      </form></div>`);
+    box.querySelector('.gate-title').textContent = t('p_gate_title');
+    box.querySelector('.gate-hint').textContent = t('p_gate_hint');
+    box.querySelector('.gate-wrong').textContent = t('p_gate_wrong');
+    box.querySelector('.cancel').textContent = t('p_close');
+    const form = box.querySelector('form');
+    const done = (ok) => { box.remove(); resolve(ok); };
+    box.querySelector('.cancel').addEventListener('click', () => done(false));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = questions.every((q, i) => Number(form.elements[`q${i}`].value.trim()) === q.answer);
+      if (ok) { done(true); return; }
+      // Wrong: say so briefly, then close (a new pair of questions is asked next time).
+      play('oops');
+      box.querySelector('.gate-wrong').hidden = false;
+      form.querySelectorAll('input, button[type=submit]').forEach((el) => { el.disabled = true; });
+      setTimeout(() => done(false), 1300);
+    });
+    root.appendChild(box);
+    setTimeout(() => form.elements.q0.focus(), 50);
+  });
+}
+
 export function confetti(n = 40) {
   const colors = ['#ffd23f', '#ff5a7a', '#5ff3ff', '#7ee081', '#c69cff', '#ffb36b'];
   const layer = h('<div class="confetti"></div>');

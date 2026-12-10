@@ -159,6 +159,13 @@ const T = {
   p_boy: { it: 'Bambino', fr: 'Garçon', en: 'Boy' },
   p_girl: { it: 'Bambina', fr: 'Fille', en: 'Girl' },
   p_name: { it: 'Nome del bambino', fr: "Prénom de l'enfant", en: "Child's name" },
+  p_gate_title: { it: 'Solo per i grandi! 🧮', fr: 'Réservé aux grands ! 🧮', en: 'Grown-ups only! 🧮' },
+  p_gate_hint: {
+    it: "Rispondi alle due domande per entrare nell'area genitori.",
+    fr: "Réponds aux deux questions pour entrer dans l'espace parents.",
+    en: 'Answer both questions to open the parent area.',
+  },
+  p_gate_wrong: { it: 'Risposta sbagliata!', fr: 'Mauvaise réponse !', en: 'Wrong answer!' },
   p_child: { it: 'Bambino / bambina', fr: 'Enfant', en: 'Child' },
   p_santaNext: {
     it: 'Babbo Natale alla prossima apertura',

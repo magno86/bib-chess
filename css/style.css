@@ -505,6 +505,20 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .modal-btns { display: flex; justify-content: flex-end; gap: 10px; }
 .modal .btn { text-align: center; min-width: 90px; }
 
+/* ---------- Grown-ups check (math questions) ---------- */
+.gate { user-select: text; -webkit-user-select: text; }
+.gate-title { margin: 0 0 6px; font-size: 22px; color: var(--primary); }
+.gate-hint { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
+.gate-q { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.gate-q span { font-size: 26px; font-weight: 900; white-space: nowrap; }
+.gate-q input {
+  width: 96px; height: 52px; border-radius: 14px; border: 3px solid var(--primary);
+  background: #fff; color: #1d1b4a; font: inherit; font-size: 26px; font-weight: 900; text-align: center;
+}
+.gate-q input:focus { outline: none; box-shadow: 0 0 0 5px rgba(255,210,63,.35); }
+.gate-wrong { color: #ffd0da; font-weight: 800; margin: 0 0 10px; }
+.modal .btn:disabled { opacity: .5; }
+
 /* ---------- Confetti ---------- */
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
 .confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards; }

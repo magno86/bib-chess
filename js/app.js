@@ -6,7 +6,7 @@ import { mountBib, say, sayText, repeat, mood, silence } from './bib.js';
 import { play, unlockAudio } from './sfx.js';
 import { PLANETS, LESSONS, isUnlocked } from './lessons.js';
 import { pieceSVG } from './pieces.js';
-import { h, iconButton, topBar, starsHTML } from './ui.js';
+import { h, iconButton, topBar, starsHTML, mathGate } from './ui.js';
 import { renderLesson } from './lesson.js';
 import { renderGarage } from './garage.js';
 import { renderParent } from './parent.js';
@@ -37,7 +37,10 @@ function parentGear() {
   const start = (e) => {
     e.preventDefault();
     b.classList.add('holding');
-    timer = setTimeout(() => { b.classList.remove('holding'); go('parent'); }, 1500);
+    timer = setTimeout(async () => {
+      b.classList.remove('holding');
+      if (await mathGate()) go('parent'); // grown-ups only: two math questions
+    }, 1500);
   };
   const cancel = () => { clearTimeout(timer); b.classList.remove('holding'); };
   b.addEventListener('pointerdown', start);
