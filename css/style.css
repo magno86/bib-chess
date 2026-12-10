@@ -213,6 +213,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   transition: transform .1s;
 }
 .gender-btn:active { transform: translateY(4px) scale(.96); }
+.field-label { font-weight: 700; }
 .name-input.small { height: 50px; font-size: 22px; border-width: 3px; max-width: none; flex: none; width: 100%; }
 .skip-btn { opacity: .55; width: 44px; height: 44px; font-size: 20px; }
 
@@ -243,6 +244,15 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .santa-bib { position: absolute; z-index: 3; left: 12px; right: 12px; top: calc(var(--safe-top) + 14px); opacity: 0; transform: translateX(-30px); transition: all .5s; }
 .santa-bib.in { opacity: 1; transform: none; }
 .santa-screen .controls { position: relative; z-index: 2; }
+.santa-screen .controls[hidden], .santa[hidden] { display: none; }
+.gift-box {
+  position: relative; z-index: 2; font-size: 150px; line-height: 1; margin-bottom: 18vh;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.45)); animation: giftshake 1.6s ease-in-out infinite;
+}
+@keyframes giftshake {
+  0%, 60%, 100% { transform: rotate(0) scale(1); }
+  70% { transform: rotate(-10deg) scale(1.05); } 80% { transform: rotate(10deg) scale(1.08); } 90% { transform: rotate(-6deg) scale(1.05); }
+}
 
 /* ---------- Map ---------- */
 .map .bib-area { position: sticky; top: 0; z-index: 5; padding: 6px 0; background: linear-gradient(var(--bg1) 70%, transparent); }

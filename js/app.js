@@ -216,7 +216,11 @@ function renderMap(root) {
 
 // ---------- start ----------
 document.documentElement.lang = getState().settings.lang;
-go(getState().settings.nameAsked ? 'home' : 'welcome');
+{
+  const st = getState().settings;
+  // First launch: ask the name. Santa flagged as "not heard yet" (also from the parent area): play him.
+  go(!st.nameAsked ? 'welcome' : !st.santaSeen ? 'santa' : 'home');
+}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

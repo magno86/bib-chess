@@ -159,6 +159,17 @@ const T = {
   p_boy: { it: 'Bambino', fr: 'Garçon', en: 'Boy' },
   p_girl: { it: 'Bambina', fr: 'Fille', en: 'Girl' },
   p_name: { it: 'Nome del bambino', fr: "Prénom de l'enfant", en: "Child's name" },
+  p_child: { it: 'Bambino / bambina', fr: 'Enfant', en: 'Child' },
+  p_santaNext: {
+    it: 'Babbo Natale alla prossima apertura',
+    fr: "Père Noël à la prochaine ouverture",
+    en: 'Santa at next opening',
+  },
+  santa_gift: {
+    it: 'Un regalo per te! Toccalo per aprirlo!',
+    fr: 'Un cadeau pour toi ! Touche-le pour l\'ouvrir !',
+    en: 'A present for you! Tap it to open it!',
+  },
   langChanged: {
     it: 'Parliamo italiano!',
     fr: 'On parle français !',

@@ -4,7 +4,7 @@
 import { t } from './i18n.js';
 import { speak, stop } from './speech.js';
 import { mountBib, say, mood } from './bib.js';
-import { play } from './sfx.js';
+import { play, unlockAudio } from './sfx.js';
 import { getState, update } from './storage.js';
 import { h, iconButton, wait } from './ui.js';
 
@@ -118,8 +118,26 @@ export function renderSanta(root, _params, go) {
     else finish();
   }
 
-  play('jingle');
-  setTimeout(() => { if (alive) advance(); }, 900); // let Santa slide in first
+  function start() {
+    unlockAudio();
+    santa.hidden = false;
+    controls.hidden = false;
+    play('jingle');
+    setTimeout(() => { if (alive) advance(); }, 900); // let Santa slide in first
+  }
+
+  if (navigator.userActivation?.hasBeenActive) {
+    start();
+  } else {
+    // Opened straight from the home screen icon: phones only allow sound after a tap,
+    // so first show a wrapped present to tap.
+    santa.hidden = true;
+    controls.hidden = true;
+    bubble.textContent = t('santa_gift');
+    const gift = h('<button class="gift-box" aria-label="open">🎁</button>');
+    gift.addEventListener('click', () => { gift.remove(); start(); }, { once: true });
+    screen.insertBefore(gift, bibArea);
+  }
 
   return () => { alive = false; token++; stop(); };
 }

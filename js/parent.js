@@ -52,8 +52,11 @@ export function renderParent(root, _params, go) {
     return r;
   };
 
-  // --- Child's name (Bib uses it when talking to the child)
-  const c0 = card(t('p_name'));
+  // --- The child: name, boy/girl, unlock all planets, Santa's message
+  const c0 = card(t('p_child'));
+  const nameLabel = h('<span class="field-label"></span>');
+  nameLabel.textContent = t('p_name');
+  c0.appendChild(nameLabel);
   const nameInput = h('<input class="name-input small" type="text" maxlength="20" autocapitalize="words" spellcheck="false" autocomplete="off">');
   nameInput.value = s.settings.playerName || '';
   nameInput.placeholder = t('name_placeholder');
@@ -68,6 +71,17 @@ export function renderParent(root, _params, go) {
     [{ value: 'm', label: `👦 ${t('p_boy')}` }, { value: 'f', label: `👧 ${t('p_girl')}` }],
     s.settings.gender,
     (v) => update((st) => { st.settings.gender = v; }),
+  )));
+  c0.appendChild(row(t('p_unlockAll'), seg(
+    [{ value: true, label: t('p_on') }, { value: false, label: t('p_off') }],
+    s.progress.unlockAll,
+    (v) => update((st) => { st.progress.unlockAll = v; }),
+  )));
+  // "Yes" = Santa's message has not been heard: it plays the next time the app opens.
+  c0.appendChild(row(t('p_santaNext'), seg(
+    [{ value: true, label: t('p_on') }, { value: false, label: t('p_off') }],
+    !s.settings.santaSeen,
+    (v) => update((st) => { st.settings.santaSeen = !v; }),
   )));
   const santaBtn = h('<button class="btn"></button>');
   santaBtn.textContent = t('p_santa');
@@ -209,11 +223,6 @@ export function renderParent(root, _params, go) {
 
   // --- Other
   const c5 = card(t('p_other'));
-  c5.appendChild(row(t('p_unlockAll'), seg(
-    [{ value: true, label: t('p_on') }, { value: false, label: t('p_off') }],
-    s.progress.unlockAll,
-    (v) => update((st) => { st.progress.unlockAll = v; }),
-  )));
   const reset = h('<button class="btn danger"></button>');
   reset.textContent = `🗑️ ${t('p_reset')}`;
   reset.addEventListener('click', async () => {
