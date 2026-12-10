@@ -197,8 +197,13 @@ export function renderParent(root, _params, go) {
     const text = await f.text();
     const res = parseImport(text);
     if (!res.ok) { await modal(t(`p_err_${res.reason}`)); return; }
+    // Tidy values coming from the file like a typed name.
+    res.data.settings.playerName = cleanName(res.data.settings.playerName);
+    if (!['m', 'f', ''].includes(res.data.settings.gender)) res.data.settings.gender = '';
     const sm = t('p_summary', summarize(res.data));
-    const yes = await confirmModal(t('p_importConfirm', { summary: sm, date: fmtDate(res.exportedAt) }));
+    const g = res.data.settings.gender;
+    const player = `${res.data.settings.playerName || '—'}${g === 'f' ? ' 👧' : g === 'm' ? ' 👦' : ''}`;
+    const yes = await confirmModal(t('p_importConfirm', { player, summary: sm, date: fmtDate(res.exportedAt) }));
     if (!yes) return;
     applyImport(res.data);
     document.documentElement.lang = getState().settings.lang;
