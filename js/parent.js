@@ -1,6 +1,6 @@
 // Parent area: language, voice, piece style, progress, backup (export/import), reset.
 
-import { t, LANGS, speechLang } from './i18n.js';
+import { t, LANGS, speechLang, cleanName } from './i18n.js';
 import {
   getState, update, buildExport, exportFileName, markBackedUp, parseImport,
   summarize, applyImport, hasUndo, undoImport, resetAll,
@@ -51,6 +51,24 @@ export function renderParent(root, _params, go) {
     r.appendChild(control);
     return r;
   };
+
+  // --- Child's name (Bib uses it when talking to the child)
+  const c0 = card(t('p_name'));
+  const nameInput = h('<input class="name-input small" type="text" maxlength="20" autocapitalize="words" spellcheck="false" autocomplete="off">');
+  nameInput.value = s.settings.playerName || '';
+  nameInput.placeholder = t('name_placeholder');
+  nameInput.addEventListener('change', () => {
+    const name = cleanName(nameInput.value);
+    nameInput.value = name;
+    update((st) => { st.settings.playerName = name; st.settings.nameAsked = true; });
+    if (name) speak(t('name_nice'));
+  });
+  c0.appendChild(nameInput);
+  c0.appendChild(row(t('p_gender'), seg(
+    [{ value: 'm', label: `👦 ${t('p_boy')}` }, { value: 'f', label: `👧 ${t('p_girl')}` }],
+    s.settings.gender,
+    (v) => update((st) => { st.settings.gender = v; }),
+  )));
 
   // --- Language & look
   const c1 = card(t('p_lang'));

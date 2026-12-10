@@ -1,7 +1,7 @@
 // App entry: screens (home, map, lesson, garage, parent) and navigation.
 
-import { getState } from './storage.js';
-import { t } from './i18n.js';
+import { getState, update } from './storage.js';
+import { t, cleanName } from './i18n.js';
 import { mountBib, say, mood, silence } from './bib.js';
 import { play, unlockAudio } from './sfx.js';
 import { PLANETS, LESSONS, isUnlocked } from './lessons.js';
@@ -15,7 +15,10 @@ import { renderPlay } from './play.js';
 const app = document.getElementById('app');
 let cleanup = null;
 
-const SCREENS = { home: renderHome, map: renderMap, lesson: renderLesson, garage: renderGarage, parent: renderParent, play: renderPlay };
+const SCREENS = {
+  welcome: renderWelcome, home: renderHome, map: renderMap, lesson: renderLesson,
+  garage: renderGarage, parent: renderParent, play: renderPlay,
+};
 
 function go(name, params = {}) {
   silence();
@@ -42,7 +45,74 @@ function parentGear() {
   return b;
 }
 
-function renderHome(root) {
+// First launch: Bib introduces himself and asks the child's name (a parent types it).
+function renderWelcome(root) {
+  root.innerHTML = '';
+  const screen = h('<section class="screen home welcome"></section>');
+  const bar = topBar({ onLangChange: () => renderWelcome(root) });
+  const bibArea = h('<div class="bib-area big"></div>');
+  const form = h(`<form class="name-form" autocomplete="off">
+      <input class="name-input" name="name" type="text" maxlength="20" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      <button class="round-btn primary big" type="submit" aria-label="ok">▶</button>
+    </form>`);
+  const input = form.querySelector('input');
+  input.placeholder = t('name_placeholder');
+  input.value = getState().settings.playerName || '';
+  const skip = iconButton('⏭', 'skip', () => finish(getState().settings.playerName || ''), 'icon-btn skip-btn');
+  // Step 2: boy or girl (pictures only), so Bib says "bravissimo" or "bravissima".
+  const genderPick = h(`<div class="gender-pick">
+      <button class="gender-btn" aria-label="boy" data-g="m">👦</button>
+      <button class="gender-btn" aria-label="girl" data-g="f">👧</button>
+    </div>`);
+  genderPick.querySelectorAll('.gender-btn').forEach((b) => b.addEventListener('click', () => {
+    play('tap');
+    update((s) => { s.settings.gender = b.dataset.g; });
+    finish(getState().settings.playerName);
+  }));
+  screen.append(bar, bibArea, form, skip);
+  root.appendChild(screen);
+  mountBib(bibArea, { size: 'big' });
+
+  // Speech needs a first tap on most phones: Bib asks as soon as the screen is touched.
+  let asked = false;
+  const ask = () => { if (asked) return; asked = true; unlockAudio(); mood('happy'); say('name_ask'); };
+  if (navigator.userActivation?.hasBeenActive) ask();
+  else {
+    // Show the question in the bubble right away, speak it on the first tap.
+    say('name_ask');
+    asked = false;
+    screen.addEventListener('pointerdown', ask, { once: true });
+  }
+
+  let done = false;
+  async function finish(raw) {
+    if (done) return;
+    const name = cleanName(raw);
+    done = true;
+    unlockAudio();
+    update((s) => { s.settings.playerName = name; s.settings.nameAsked = true; });
+    if (name) {
+      input.blur();
+      play('bigwin');
+      mood('dance', 3000);
+      await Promise.race([say('name_nice'), new Promise((r) => setTimeout(r, 6000))]);
+    }
+    go('home', { quiet: !!name });
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = cleanName(input.value);
+    if (!name) { play('oops'); input.focus(); return; }
+    update((s) => { s.settings.playerName = name; });
+    input.blur();
+    play('beep');
+    form.replaceWith(genderPick);
+    mood('happy');
+    say('gender_ask');
+  });
+}
+
+function renderHome(root, { quiet = false } = {}) {
   root.innerHTML = '';
   const screen = h('<section class="screen home"></section>');
   const bar = topBar({
@@ -61,6 +131,7 @@ function renderHome(root) {
   mountBib(bibArea, { size: 'big' });
   // Speech can only start after a tap on most phones: say hello when Bib is tapped or on first tap.
   const greet = () => { unlockAudio(); mood('happy'); say('hello'); };
+  if (quiet) return; // just greeted on the welcome screen
   if (navigator.userActivation?.hasBeenActive) greet();
   else screen.addEventListener('pointerdown', greet, { once: true });
 }
@@ -114,7 +185,7 @@ function renderMap(root) {
 
 // ---------- start ----------
 document.documentElement.lang = getState().settings.lang;
-go('home');
+go(getState().settings.nameAsked ? 'home' : 'welcome');
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

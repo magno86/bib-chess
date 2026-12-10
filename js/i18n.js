@@ -23,19 +23,39 @@ export function flagSVG(id) {
 const T = {
   // ---------- Bib: general ----------
   hello: {
-    it: 'Ciao! Io sono Bib, il robot degli scacchi! Vuoi giocare con me?',
-    fr: 'Salut ! Je suis Bib, le robot des échecs ! Tu veux jouer avec moi ?',
-    en: "Hi! I'm Bib, the chess robot! Do you want to play with me?",
+    it: 'Ciao {name}! Io sono Bib, il robot degli scacchi! Vuoi giocare con me?',
+    fr: 'Salut {name} ! Je suis Bib, le robot des échecs ! Tu veux jouer avec moi ?',
+    en: "Hi {name}! I'm Bib, the chess robot! Do you want to play with me?",
   },
+  name_ask: {
+    it: 'Ciao! Io sono Bib, il robot degli scacchi! Come ti chiami? Chiedi a mamma o papà di scrivere il tuo nome qui sotto.',
+    fr: "Salut ! Je suis Bib, le robot des échecs ! Comment tu t'appelles ? Demande à maman ou papa d'écrire ton prénom ici.",
+    en: "Hi! I'm Bib, the chess robot! What's your name? Ask Mum or Dad to type your name below.",
+  },
+  name_nice: {
+    it: 'Che bel nome! Piacere di conoscerti, {name}! Andiamo a giocare!',
+    fr: 'Quel joli prénom ! Enchanté, {name} ! Allons jouer !',
+    en: "What a lovely name! Nice to meet you, {name}! Let's go and play!",
+  },
+  gender_ask: {
+    it: 'Sei un bambino o una bambina, {name}? Tocca il disegno giusto!',
+    fr: 'Tu es un garçon ou une fille, {name} ? Touche le bon dessin !',
+    en: 'Are you a boy or a girl, {name}? Tap the right picture!',
+  },
+  name_placeholder: { it: 'Nome', fr: 'Prénom', en: 'Name' },
+  p_gender: { it: 'Bambino o bambina', fr: 'Garçon ou fille', en: 'Boy or girl' },
+  p_boy: { it: 'Bambino', fr: 'Garçon', en: 'Boy' },
+  p_girl: { it: 'Bambina', fr: 'Fille', en: 'Girl' },
+  p_name: { it: 'Nome del bambino', fr: "Prénom de l'enfant", en: "Child's name" },
   langChanged: {
     it: 'Parliamo italiano!',
     fr: 'On parle français !',
     en: "Let's speak English!",
   },
   map: {
-    it: 'Scegli un pianeta! Su ogni pianeta vive un pezzo degli scacchi.',
-    fr: 'Choisis une planète ! Sur chaque planète vit une pièce des échecs.',
-    en: 'Pick a planet! A chess piece lives on each planet.',
+    it: 'Scegli un pianeta, {name}! Su ogni pianeta vive un pezzo degli scacchi.',
+    fr: 'Choisis une planète, {name} ! Sur chaque planète vit une pièce des échecs.',
+    en: 'Pick a planet, {name}! A chess piece lives on each planet.',
   },
   locked: {
     it: 'Questo pianeta è chiuso. Prima finisci il pianeta di prima!',
@@ -48,9 +68,9 @@ const T = {
     en: 'This planet is coming soon! Beep beep!',
   },
   good: {
-    it: ['Bravo!', 'Fantastico!', 'Super!', 'Bip bip, che bravo!', 'Perfetto!'],
-    fr: ['Bravo !', 'Fantastique !', 'Super !', 'Bip bip, bien joué !', 'Parfait !'],
-    en: ['Great!', 'Fantastic!', 'Super!', 'Beep beep, well done!', 'Perfect!'],
+    it: ['Fantastico, {name}!', 'Fantastico!', 'Super!', 'Bip bip, ben fatto, {name}!', 'Perfetto!'],
+    fr: ['Bravo, {name} !', 'Fantastique !', 'Super !', 'Bip bip, bien joué, {name} !', 'Parfait !'],
+    en: ['Great job, {name}!', 'Fantastic!', 'Super!', 'Beep beep, well done, {name}!', 'Perfect!'],
   },
   oops: {
     it: ['Ops! Prova ancora!', 'Quasi! Guarda le luci verdi.', 'Non lì! Riprova!'],
@@ -63,9 +83,9 @@ const T = {
     en: 'Tap a green light!',
   },
   levelWin: {
-    it: ['Ce l\'hai fatta!', 'Evviva! Ce l\'hai fatta!'],
-    fr: ['Tu as réussi !', 'Hourra ! Tu as réussi !'],
-    en: ['You did it!', 'Hooray! You did it!'],
+    it: ['Ce l\'hai fatta, {name}!', 'Evviva! Ce l\'hai fatta!'],
+    fr: ['Tu as réussi, {name} !', 'Hourra ! Tu as réussi !'],
+    en: ['You did it, {name}!', 'Hooray! You did it!'],
   },
   stuck: {
     it: 'Oh oh, così non si può finire. Ricominciamo!',
@@ -78,19 +98,19 @@ const T = {
     en: "Uh oh, that needs too many moves! Let's try again.",
   },
   lessonDone: {
-    it: 'Evviva! Hai finito il pianeta! Ecco un pezzo nuovo per il tuo robot!',
-    fr: 'Hourra ! Tu as fini la planète ! Voici une nouvelle pièce pour ton robot !',
-    en: 'Hooray! You finished the planet! Here is a new part for your robot!',
+    it: 'Evviva, {name}! Hai finito il pianeta! Ecco un pezzo nuovo per il tuo robot!',
+    fr: 'Hourra, {name} ! Tu as fini la planète ! Voici une nouvelle pièce pour ton robot !',
+    en: 'Hooray, {name}! You finished the planet! Here is a new part for your robot!',
   },
   lessonAgain: {
-    it: 'Bravissimo! Hai finito di nuovo il pianeta!',
-    fr: 'Bravo ! Tu as encore fini la planète !',
-    en: 'Awesome! You finished the planet again!',
+    it: 'Evviva, {name}! Hai finito di nuovo il pianeta!',
+    fr: 'Bravo, {name} ! Tu as encore fini la planète !',
+    en: 'Awesome, {name}! You finished the planet again!',
   },
   garage: {
-    it: 'Questo è il tuo robot! Tocca un colore per dipingerlo.',
-    fr: 'Voici ton robot ! Touche une couleur pour le peindre.',
-    en: 'This is your robot! Tap a color to paint it.',
+    it: 'Questo è il tuo robot, {name}! Tocca un colore per dipingerlo.',
+    fr: 'Voici ton robot, {name} ! Touche une couleur pour le peindre.',
+    en: 'This is your robot, {name}! Tap a color to paint it.',
   },
   garageColor: {
     it: ['Che bel colore!', 'Bellissimo!', 'Mi piace!'],
@@ -363,9 +383,9 @@ const T = {
     en: 'Capture the rook with the target! Which robot can reach it?',
   },
   hunt_yes: {
-    it: ['Preso! Hai scelto il robot giusto!', 'Bersaglio colpito! Bravissimo!'],
-    fr: ['Attrapé ! Tu as choisi le bon robot !', 'Cible touchée ! Bravo !'],
-    en: ['Got it! You picked the right robot!', 'Bullseye! Well done!'],
+    it: ['Preso! Hai scelto il robot giusto, {name}!', 'Bersaglio colpito! {Bravissimo|Bravissima}!'],
+    fr: ['Attrapé ! Tu as choisi le bon robot, {name} !', 'Cible touchée ! Bravo !'],
+    en: ['Got it! You picked the right robot, {name}!', 'Bullseye! Well done!'],
   },
   hunt_no: {
     it: 'Non quello! Devi mangiare il robot con il bersaglio. Riprova!',
@@ -376,7 +396,7 @@ const T = {
 
   // ---------- Surprise planet: promotion + castling ----------
   bonus_intro: {
-    it: 'Benvenuto sul pianeta delle sorprese! Qui ti insegno due trucchi magici degli scacchi!',
+    it: '{Benvenuto|Benvenuta} sul pianeta delle sorprese! Qui ti insegno due trucchi magici degli scacchi!',
     fr: "Bienvenue sur la planète des surprises ! Ici je t'apprends deux tours magiques des échecs !",
     en: "Welcome to the surprise planet! Here I'll teach you two magic chess tricks!",
   },
@@ -448,7 +468,7 @@ const T = {
     en: 'Now give check with the knight! Remember the L jump.',
   },
   check_yes: {
-    it: ['Scacco! Bravissimo!', 'Scacco! Il re ha paura!'],
+    it: ['Scacco! {Bravissimo|Bravissima}!', 'Scacco! Il re ha paura!'],
     fr: ['Échec ! Bravo !', 'Échec ! Le roi a peur !'],
     en: ['Check! Well done!', 'Check! The king is scared!'],
   },
@@ -473,9 +493,9 @@ const T = {
     en: 'Last challenge! Checkmate with the queen. Your king helps her!',
   },
   mate_yes: {
-    it: 'Scacco matto! Hai vinto! Sei un campione!',
-    fr: 'Échec et mat ! Tu as gagné ! Tu es un champion !',
-    en: "Checkmate! You won! You're a champion!",
+    it: 'Scacco matto! Hai vinto, {name}! {Che campione|Che campionessa}!',
+    fr: 'Échec et mat ! Tu as gagné, {name} ! {Quel champion|Quelle championne} !',
+    en: "Checkmate! You won, {name}! You're a champion!",
   },
   mate_almost: {
     it: 'È scacco, ma il re può ancora scappare! Riprova.',
@@ -488,9 +508,9 @@ const T = {
     en: "That's not checkmate. Think again and try once more!",
   },
   allDone: {
-    it: 'Incredibile! Hai finito tutti i pianeti e il tuo robot è completo! Ora sai giocare a scacchi!',
-    fr: 'Incroyable ! Tu as fini toutes les planètes et ton robot est complet ! Maintenant tu sais jouer aux échecs !',
-    en: 'Amazing! You finished every planet and your robot is complete! Now you know how to play chess!',
+    it: 'Incredibile, {name}! Hai finito tutti i pianeti e il tuo robot è completo! Ora sai giocare a scacchi!',
+    fr: 'Incroyable, {name} ! Tu as fini toutes les planètes et ton robot est complet ! Maintenant tu sais jouer aux échecs !',
+    en: 'Amazing, {name}! You finished every planet and your robot is complete! Now you know how to play chess!',
   },
 
   // ---------- Chip, the robot dog ----------
@@ -500,9 +520,9 @@ const T = {
     en: "Hooray! Here's a part of Chip, the robot dog and Bib's best friend!",
   },
   dog_complete: {
-    it: 'Chip è completo! Bau bau bip! Ora Chip gioca sempre con te!',
-    fr: 'Chip est complet ! Ouaf ouaf bip ! Maintenant Chip joue toujours avec toi !',
-    en: 'Chip is complete! Woof woof beep! Now Chip will always play with you!',
+    it: 'Chip è completo! Bau bau bip! Ora Chip gioca sempre con te, {name}!',
+    fr: 'Chip est complet ! Ouaf ouaf bip ! Maintenant Chip joue toujours avec toi, {name} !',
+    en: 'Chip is complete! Woof woof beep! Now Chip will always play with you, {name}!',
   },
   dog_tap: {
     it: ['Bau bau bip!', 'Chip ti vuole bene!', 'Questo è Chip, il mio cane robot!'],
@@ -548,9 +568,9 @@ const T = {
     en: 'Careful, there are lots of bad robots! Find a really safe square.',
   },
   protect_yes: {
-    it: ['Salvo! Il tuo robot è al sicuro!', 'Scudo attivato! Bravissimo!'],
-    fr: ['Sauvé ! Ton robot est en sécurité !', 'Bouclier activé ! Bravo !'],
-    en: ['Saved! Your robot is safe!', 'Shield on! Well done!'],
+    it: ['Salvo! Il tuo robot è al sicuro, {name}!', 'Scudo attivato! {Bravissimo|Bravissima}!'],
+    fr: ['Sauvé ! Ton robot est en sécurité, {name} !', 'Bouclier activé ! Bravo !'],
+    en: ['Saved! Your robot is safe, {name}!', 'Shield on! Well done!'],
   },
   protect_no: {
     it: 'Oh no, così il robot cattivo lo può ancora mangiare! Riprova.',
@@ -586,7 +606,7 @@ const T = {
     en: 'You can capture several robots. Pick the one worth the most coins!',
   },
   value_trade: {
-    it: 'Attento! Se un robot cattivo è protetto, dopo che lo mangi ti mangiano. Non dare la regina da 9 monete per un pedone da 1!',
+    it: '{Attento|Attenta}! Se un robot cattivo è protetto, dopo che lo mangi ti mangiano. Non dare la regina da 9 monete per un pedone da 1!',
     fr: "Attention ! Si un méchant robot est protégé, après l'avoir mangé, on te mange. Ne donne pas ta dame de 9 pièces pour un pion de 1 !",
     en: "Careful! If a bad robot is protected, after you capture it, they capture you back. Don't give your 9-coin queen for a 1-coin pawn!",
   },
@@ -596,7 +616,7 @@ const T = {
     en: 'Make the best deal! Count the coins you win and the coins you lose.',
   },
   value_yes: {
-    it: ['Affare fatto! Hai preso il tesoro più grande!', 'Che affare! Bravissimo!'],
+    it: ['Affare fatto! Hai preso il tesoro più grande!', 'Che affare! {Bravissimo|Bravissima}!'],
     fr: ['Bonne affaire ! Tu as pris le plus gros trésor !', 'Quelle affaire ! Bravo !'],
     en: ['Great deal! You took the biggest treasure!', 'What a deal! Well done!'],
   },
@@ -649,8 +669,8 @@ const T = {
     en: 'Quiz! Choose a good move that follows the golden rules.',
   },
   open_yes: {
-    it: ['Mossa da campione!', "Perfetto, regola d'oro rispettata!"],
-    fr: ['Un coup de champion !', "Parfait, règle d'or respectée !"],
+    it: ['Mossa da {campione|campionessa}!', "Perfetto, regola d'oro rispettata!"],
+    fr: ['Un coup de {champion|championne} !', "Parfait, règle d'or respectée !"],
     en: ["A champion's move!", 'Perfect, golden rule followed!'],
   },
   open_no: {
@@ -687,7 +707,7 @@ const T = {
     en: 'Even the little pawn can fork!',
   },
   fork_yes: {
-    it: ['Forchetta! Due robot in pericolo!', 'Che forchetta! Bravissimo!'],
+    it: ['Forchetta! Due robot in pericolo!', 'Che forchetta! {Bravissimo|Bravissima}!'],
     fr: ['Fourchette ! Deux robots en danger !', 'Quelle fourchette ! Bravo !'],
     en: ['Fork! Two robots in danger!', 'What a fork! Well done!'],
   },
@@ -710,7 +730,7 @@ const T = {
     en: 'The bad pawn takes two steps and lands next to yours. But your pawn can still capture it, by moving diagonally behind it!',
   },
   passant_rule: {
-    it: 'Attento: si può fare solo subito, alla mossa dopo! Poi la magia sparisce.',
+    it: '{Attento|Attenta}: si può fare solo subito, alla mossa dopo! Poi la magia sparisce.',
     fr: 'Attention : on peut le faire seulement tout de suite, au coup suivant ! Après, la magie disparaît.',
     en: 'Careful: you can only do it right away, on the very next move! After that the magic is gone.',
   },
@@ -737,9 +757,9 @@ const T = {
     en: "Let's play a real game! Choose how strong I am: sleepy, normal or super clever. Or play with Daddy!",
   },
   duo_start: {
-    it: "Partita con papà! I robot bianchi cominciano. Passatevi il telefono a ogni mossa: io faccio l'arbitro!",
-    fr: "Partie avec papa ! Les robots blancs commencent. Passez-vous le téléphone à chaque coup : moi, je suis l'arbitre !",
-    en: "Game with Daddy! The white robots go first. Pass the phone after every move: I'll be the referee!",
+    it: "Partita con papà, {name}! I robot bianchi cominciano. Passatevi il telefono a ogni mossa: io faccio l'arbitro!",
+    fr: "Partie avec papa, {name} ! Les robots blancs commencent. Passez-vous le téléphone à chaque coup : moi, je suis l'arbitre !",
+    en: "Game with Daddy, {name}! The white robots go first. Pass the phone after every move: I'll be the referee!",
   },
   duo_resume: {
     it: 'Continuiamo la partita con papà!',
@@ -782,9 +802,9 @@ const T = {
     en: 'Tap the arrow to continue our game, or pick a new one!',
   },
   game_start: {
-    it: 'Partita! Tu hai i robot bianchi e cominci tu. Buona fortuna!',
-    fr: "C'est parti ! Tu as les robots blancs et tu commences. Bonne chance !",
-    en: 'Game on! You have the white robots and you go first. Good luck!',
+    it: 'Partita! Tu hai i robot bianchi e cominci tu. Buona fortuna, {name}!',
+    fr: "C'est parti ! Tu as les robots blancs et tu commences. Bonne chance, {name} !",
+    en: 'Game on! You have the white robots and you go first. Good luck, {name}!',
   },
   game_resume: {
     it: 'Continuiamo la partita! Tocca a te.',
@@ -807,7 +827,7 @@ const T = {
     en: ['Yum! I captured one of your robots!', 'Beep beep, got it!'],
   },
   bib_check: {
-    it: 'Scacco! Attento, salva il tuo re!',
+    it: 'Scacco! {Attento|Attenta}, salva il tuo re!',
     fr: 'Échec ! Attention, sauve ton roi !',
     en: 'Check! Careful, save your king!',
   },
@@ -837,14 +857,14 @@ const T = {
     en: "Okay, let's go back! Try again.",
   },
   game_win: {
-    it: 'Scacco matto! Hai vinto tu! Sei un campione di scacchi!',
-    fr: 'Échec et mat ! Tu as gagné ! Tu es un champion des échecs !',
-    en: 'Checkmate! You won! You are a chess champion!',
+    it: 'Scacco matto! Hai vinto tu, {name}! {Che campione|Che campionessa} di scacchi!',
+    fr: 'Échec et mat ! Tu as gagné, {name} ! {Quel champion|Quelle championne} des échecs !',
+    en: 'Checkmate! You won, {name}! You are a chess champion!',
   },
   game_lose: {
-    it: 'Scacco matto! Questa volta ho vinto io. Ma la prossima volta vinci tu! Vuoi la rivincita?',
-    fr: "Échec et mat ! Cette fois j'ai gagné. Mais la prochaine fois, c'est toi qui gagnes ! Une revanche ?",
-    en: 'Checkmate! This time I won. But next time you will win! Rematch?',
+    it: 'Scacco matto! Questa volta ho vinto io. Ma la prossima volta vinci tu, {name}! Vuoi la rivincita?',
+    fr: "Échec et mat ! Cette fois j'ai gagné. Mais la prochaine fois, c'est toi qui gagnes, {name} ! Une revanche ?",
+    en: 'Checkmate! This time I won. But next time you will win, {name}! Rematch?',
   },
   game_stalemate: {
     it: 'Stallo! Il re non è sotto scacco ma non può muoversi. È patta: nessuno vince!',
@@ -946,5 +966,25 @@ export function t(key, vars) {
   let v = entry[lang()] ?? entry.it;
   if (Array.isArray(v)) v = v[Math.floor(Math.random() * v.length)];
   if (vars) for (const [k, val] of Object.entries(vars)) v = v.replaceAll(`{${k}}`, val);
+  // Boy/girl forms: "{Bravissimo|Bravissima}" → first for a boy (and when not set), second for a girl.
+  const girl = getState().settings.gender === 'f';
+  v = v.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, boy, girlForm) => (girl ? girlForm : boy));
+  // The child's name: "Bravo, {name}!" → "Bravo, Leo!", or "Bravo!" when no name is set.
+  const name = playerName();
+  v = name ? v.replaceAll('{name}', name) : v.replace(/,?\s*\{name\}/g, '');
   return v;
+}
+
+export function playerName() {
+  return (getState().settings.playerName || '').trim();
+}
+
+// Keeps a typed name tidy: letters, spaces, apostrophes and hyphens; max 20 characters; capitalized.
+export function cleanName(raw) {
+  return String(raw || '')
+    .replace(/[^\p{L}\p{M}' -]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 20)
+    .replace(/(^|[\s'-])(\p{L})/gu, (_, sep, ch) => sep + ch.toLocaleUpperCase()); // "leo" → "Leo"
 }

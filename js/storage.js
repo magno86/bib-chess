@@ -16,6 +16,9 @@ function defaults() {
       pitch: 1.4,
       sfx: true,
       showText: true,
+      playerName: '', // the child's name, used by Bib
+      gender: '', // 'm' | 'f' | '' — picks words like bravissimo/bravissima
+      nameAsked: false, // the welcome screen asking the name was shown
     },
     progress: {
       // lessonId: { done: bool, stars: 0..3, plays: n }
